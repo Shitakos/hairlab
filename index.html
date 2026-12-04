@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα &amp; Grooming</title>
-  <meta name="description" content="Το HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό κούρεμα, skin fade, περιποίηση γενειάδας και παραδοσιακό ξύρισμα υψηλής αισθητικής." />
+  <title>The HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα & Γυναικειο</title>
+  <meta name="description" content="Το The HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό & γυναικειο κούρεμα, skin fade, περιποίηση γενειάδας, styling και παραδοσιακό ξύρισμα υψηλής αισθητικής." />
 
   <!-- Google Fonts with full Greek character support (Manrope & Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -958,7 +958,9 @@
        ========================================================================== */
     .contact-grid {
       display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
+      grid-template-columns: 1fr;
+      max-width: 680px;
+      margin: 0 auto;
       gap: 2.5rem;
       align-items: start;
     }
@@ -1021,7 +1023,7 @@
       overflow: hidden;
       border: 1px solid var(--border-hairline);
       position: relative;
-      height: 230px;
+      height: 260px;
       background: var(--bg-secondary);
     }
 
@@ -1029,7 +1031,7 @@
       width: 100%;
       height: 100%;
       border: 0;
-      filter: grayscale(20%) contrast(98%);
+      filter: grayscale(15%) contrast(98%);
     }
 
     .map-badge {
@@ -1047,92 +1049,6 @@
       align-items: center;
       gap: 0.4rem;
       box-shadow: var(--shadow-sm);
-    }
-
-    /* Contact Form */
-    .contact-form-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      padding: 2.35rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.15rem;
-    }
-
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.45rem;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 0.82rem 1rem;
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      background: var(--bg-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .form-control:focus {
-      outline: none;
-      background: #FFFFFF;
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .form-control.invalid {
-      border-color: #C93B3B;
-      background: #FFF9F9;
-    }
-
-    .error-message {
-      display: none;
-      font-size: 0.8rem;
-      color: #C93B3B;
-      margin-top: 0.35rem;
-      font-weight: 500;
-    }
-
-    .form-group.has-error .error-message {
-      display: block;
-    }
-
-    textarea.form-control {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    /* Success Banner */
-    .form-success {
-      display: none;
-      margin-top: 1.25rem;
-      padding: 1.1rem 1.25rem;
-      border-radius: var(--radius-md);
-      background: #F1F8F4;
-      border: 1px solid #B7DEC6;
-      color: #1E5E3A;
-      font-size: 0.92rem;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .form-success.visible {
-      display: flex;
-      animation: fadeUp 0.4s var(--transition-smooth);
     }
 
     /* ==========================================================================
@@ -1294,7 +1210,6 @@
         grid-template-columns: 1fr;
       }
 
-      .form-row,
       .about-highlights,
       .about-pillars {
         grid-template-columns: 1fr;
@@ -1319,9 +1234,9 @@
        ======================================================================== -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="HairLab Barbershop Αρχική">
+      <a href="#top" class="brand" aria-label="The HairLab Barbershop Αρχική">
         <span class="brand-emblem" aria-hidden="true"></span>
-        <span>HairLab</span>
+        <span>The HairLab</span>
       </a>
 
       <nav aria-label="Κύρια πλοήγηση">
@@ -1334,7 +1249,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#contact" class="btn btn-primary btn-sm nav-desktop-cta" data-select-package="Γενικό Ενδιαφέρον">
+        <a href="#contact" class="btn btn-primary btn-sm nav-desktop-cta">
           Κλείστε Ραντεβού
         </a>
         <button class="menu-toggle" id="menuToggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
@@ -1351,7 +1266,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <span class="brand">
             <span class="brand-emblem" aria-hidden="true"></span>
-            <span>HairLab</span>
+            <span>The HairLab</span>
           </span>
           <button class="menu-toggle" id="menuClose" aria-label="Κλείσιμο μενού" style="display:inline-flex;">
             <i data-lucide="x" style="width:20px;height:20px;"></i>
@@ -1367,11 +1282,11 @@
       </div>
 
       <div>
-        <a href="#contact" class="btn btn-primary mobile-link" style="width:100%;" data-select-package="Γενικό Ενδιαφέρον">
+        <a href="#contact" class="btn btn-primary mobile-link" style="width:100%;">
           Κλείστε Ραντεβού
         </a>
         <p style="font-size:0.8rem;color:var(--text-muted);text-align:center;margin-top:0.85rem;">
-          Γκύζη, Αθήνα • Τρί–Παρ 10:00–20:00 &amp; Σάβ 09:30–17:00
+          Γκύζη, Αθήνα • Τρί–Παρ 10:00–20:00 & Σάβ 09:30–17:00
         </p>
       </div>
     </div>
@@ -1390,7 +1305,7 @@
         <div class="reveal">
           <div class="eyebrow">
             <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
-            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP &amp; GROOMING</span>
+            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP & GROOMING</span>
           </div>
 
           <h1 class="hero-title">
@@ -1398,11 +1313,11 @@
           </h1>
 
           <p class="hero-desc">
-            Με έδρα το Γκύζη στην Αθήνα, το <strong>HairLab Barbershop</strong> προσφέρει εξατομικευμένο ανδρικό κούρεμα, skin fade και περιποίηση γενειάδας, συνδυάζοντας την κλασική τέχνη του μπαρμπέρη με τις σύγχρονες τάσεις.
+            Με έδρα το Γκύζη στην Αθήνα, το <strong>The HairLab</strong> προσφέρει εξατομικευμένο ανδρικό & γυναικειο κούρεμα, skin fade,styling και περιποίηση γενειάδας, συνδυάζοντας την κλασική τέχνη του μπαρμπέρη με τις σύγχρονες τάσεις.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#contact" class="btn btn-primary" data-select-package="Γενικό Ενδιαφέρον">
+            <a href="#contact" class="btn btn-primary">
               <span>Κλείστε Ραντεβού</span>
               <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
             </a>
@@ -1414,7 +1329,7 @@
           <div class="hero-trust-strip">
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Κούρεμα &amp; Skin Fade</span>
+              <span>Κούρεμα & Skin Fade</span>
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
@@ -1431,18 +1346,18 @@
         <div class="hero-visual reveal">
           <div class="arch-frame">
             <div class="arch-dome">
-              <span class="arch-dome-tag">HairLab Barbershop • Αθήνα</span>
-              <div class="arch-dome-title">Σύγχρονο Ανδρικό Κούρεμα &amp; Grooming</div>
+              <span class="arch-dome-tag">The HairLab Barbershop • Αθήνα</span>
+              <div class="arch-dome-title">Σύγχρονο Ανδρικό Κούρεμα & Γυναικειο</div>
             </div>
 
             <div class="arch-metrics">
               <div class="arch-metric-box">
                 <div class="arch-metric-value">Ακρίβεια</div>
-                <div class="arch-metric-label">Καθαρές γραμμές &amp; fade</div>
+                <div class="arch-metric-label">Καθαρές γραμμές & fade</div>
               </div>
               <div class="arch-metric-box">
                 <div class="arch-metric-value">Φροντίδα</div>
-                <div class="arch-metric-label">Ζεστή πετσέτα &amp; styling</div>
+                <div class="arch-metric-label">Ζεστή πετσέτα & styling</div>
               </div>
             </div>
           </div>
@@ -1466,9 +1381,6 @@
           <p class="section-subtitle">
             Προσεγγίζουμε κάθε κούρεμα και περιποίηση με προσοχή στη λεπτομέρεια, προσαρμοσμένα στα χαρακτηριστικά του προσώπου και την υφή των μαλλιών σας.
           </p>
-          <span class="indicative-note">
-            * Όλες οι υπηρεσίες περιλαμβάνουν συμβουλευτική στυλ και φινίρισμα με επαγγελματικά προϊόντα.
-          </span>
         </div>
 
         <div class="services-grid">
@@ -1478,12 +1390,12 @@
               <div class="service-icon">
                 <i data-lucide="compass" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Ανδρικό Κούρεμα &amp; Styling</h3>
+              <h3 class="service-title">Ανδρικό Κούρεμα & Hair Systems</h3>
               <p class="service-desc">
                 Κλασικό ή μοντέρνο κούρεμα με ψαλίδι και μηχανή, λούσιμο και επαγγελματικό styling ανάλογα με το στυλ και την καθημερινότητά σας.
               </p>
             </div>
-            <a href="#contact" class="service-link" data-select-package="Ανδρικό Κούρεμα & Styling">
+            <a href="#contact" class="service-link">
               <span>Κλείστε ραντεβού</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
@@ -1495,12 +1407,12 @@
               <div class="service-icon">
                 <i data-lucide="layers" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Skin Fade &amp; Taper</h3>
+              <h3 class="service-title">Skin Fade & Taper</h3>
               <p class="service-desc">
                 Απόλυτα ομαλά σβησίματα (low, mid, high skin fade ή taper) με καθαρές λεπτομέρειες και απόλυτη ακρίβεια στον αυχένα και τους κροτάφους.
               </p>
             </div>
-            <a href="#contact" class="service-link" data-select-package="Skin Fade & Taper">
+            <a href="#contact" class="service-link">
               <span>Κλείστε ραντεβού</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
@@ -1512,12 +1424,12 @@
               <div class="service-icon">
                 <i data-lucide="sliders" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Περιποίηση Γενειάδας &amp; Ξύρισμα</h3>
+              <h3 class="service-title">Περιποίηση Γενειάδας & Ξύρισμα</h3>
               <p class="service-desc">
                 Σχηματισμός και τριμάρισμα γενειάδας, περιγράμματα με φαλτσέτα, κομπρέσα ζεστής πετσέτας και ενυδάτωση με beard oil.
               </p>
             </div>
-            <a href="#contact" class="service-link" data-select-package="Περιποίηση Γενειάδας & Ξύρισμα">
+            <a href="#contact" class="service-link">
               <span>Κλείστε ραντεβού</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
@@ -1529,12 +1441,12 @@
               <div class="service-icon">
                 <i data-lucide="shield-check" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Παιδικό &amp; Εφηβικό Κούρεμα</h3>
+              <h3 class="service-title">Γυναικείο & Styling</h3>
               <p class="service-desc">
-                Υπομονετική και φιλική εξυπηρέτηση για τους μικρούς μας φίλους και εφήβους, με μοντέρνα κουρέματα που διατηρούνται εύκολα.
+                Ladies Hair Styling.
               </p>
             </div>
-            <a href="#contact" class="service-link" data-select-package="Παιδικό & Εφηβικό Κούρεμα">
+            <a href="#contact" class="service-link">
               <span>Κλείστε ραντεβού</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
@@ -1550,13 +1462,10 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="eyebrow">ΤΙΜΟΚΑΤΑΛΟΓΟΣ</div>
-          <h2 class="section-title">Υπηρεσίες &amp; Πακέτα Περιποίησης</h2>
+          <h2 class="section-title">Υπηρεσίες & Πακέτα Περιποίησης</h2>
           <p class="section-subtitle">
             Διαφανείς τιμές και ολοκληρωμένα πακέτα περιποίησης για την καθημερινή σας εμφάνιση.
           </p>
-          <span class="indicative-note">
-            * Οι τιμές περιλαμβάνουν ΦΠΑ. Για ειδικές θεραπείες ή συνδυασμούς ρωτήστε μας στο κατάστημα.
-          </span>
         </div>
 
         <div class="pricing-grid">
@@ -1564,7 +1473,7 @@
           <div class="pricing-card reveal">
             <div>
               <h3 class="plan-name">Basic</h3>
-              <p class="plan-tagline">Γρήγορο φρεσκάρισμα &amp; περιποίηση γενειάδας.</p>
+              <p class="plan-tagline">Γρήγορο φρεσκάρισμα & περιποίηση γενειάδας.</p>
               <div class="plan-price">
                 <span class="price-amount">5€</span>
               </div>
@@ -1572,7 +1481,7 @@
               <ul class="plan-features">
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Τριμάρισμα &amp; σχήμα γενειάδας</span>
+                  <span>Τριμάρισμα & σχήμα γενειάδας</span>
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
@@ -1580,16 +1489,16 @@
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Φρεσκάρισμα αυχένα &amp; φαβορίτες</span>
+                  <span>Φρεσκάρισμα αυχένα & φαβορίτες</span>
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Εφαρμογή aftershave &amp; beard oil</span>
+                  <span>Εφαρμογή aftershave & beard oil</span>
                 </li>
               </ul>
             </div>
 
-            <a href="#contact" class="btn btn-outline" style="width:100%;" data-select-package="Basic — Περιποίηση Γενειάδας / Φρεσκάρισμα (5€)">
+            <a href="#contact" class="btn btn-outline" style="width:100%;">
               Επιλογή Basic
             </a>
           </div>
@@ -1615,11 +1524,11 @@
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Λούσιμο &amp; αναζωογονητικό μασάζ κεφαλής</span>
+                  <span>Λούσιμο & αναζωογονητικό μασάζ κεφαλής</span>
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Καθάρισμα αυχένα &amp; λεπτομέρειες</span>
+                  <span>Καθάρισμα αυχένα & λεπτομέρειες</span>
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
@@ -1628,7 +1537,7 @@
               </ul>
             </div>
 
-            <a href="#contact" class="btn btn-accent" style="width:100%;" data-select-package="Standard — Ανδρικό Κούρεμα (10€)">
+            <a href="#contact" class="btn btn-accent" style="width:100%;">
               Επιλογή Standard
             </a>
           </div>
@@ -1645,7 +1554,7 @@
               <ul class="plan-features">
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Πλήρες ανδρικό κούρεμα &amp; skin fade</span>
+                  <span>Πλήρες ανδρικό κούρεμα & skin fade</span>
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
@@ -1657,12 +1566,12 @@
                 </li>
                 <li>
                   <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Λούσιμο, styling &amp; premium προϊόντα περιποίησης</span>
+                  <span>Λούσιμο, styling & premium προϊόντα περιποίησης</span>
                 </li>
               </ul>
             </div>
 
-            <a href="#contact" class="btn btn-outline" style="width:100%;" data-select-package="Premium — Κούρεμα & Περιποίηση Γενειάδας (15€)">
+            <a href="#contact" class="btn btn-outline" style="width:100%;">
               Επιλογή Premium
             </a>
           </div>
@@ -1690,7 +1599,7 @@
               <div class="pillar-text">Ένας φιλόξενος χώρος στο κέντρο της Αθήνας, στην οδό Αμφείας 5.</div>
             </div>
             <div class="pillar-card">
-              <div class="pillar-title">Τεχνική &amp; Υγιεινή</div>
+              <div class="pillar-title">Τεχνική & Υγιεινή</div>
               <div class="pillar-text">Αυστηρή αποστείρωση εργαλείων και σύγχρονες τεχνικές κουρέματος.</div>
             </div>
           </div>
@@ -1698,10 +1607,10 @@
 
         <!-- Right Narrative -->
         <div class="about-content reveal">
-          <div class="eyebrow">ΣΧΕΤΙΚΑ ΜΕ ΤΟ HAIRLAB BARBERSHOP</div>
-          <h2 class="section-title">Το σύγχρονο barbershop σας στο Γκύζη, Αθήνα</h2>
+          <div class="eyebrow">ΣΧΕΤΙΚΑ ΜΕ ΤΟ THE HAIRLAB BARBERSHOP</div>
+          <h2 class="section-title">TheHairLab στο Γκύζη, Αθήνα</h2>
           <p>
-            Το <strong>HairLab Barbershop</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου ανδρική περιποίηση σε έναν καθαρό, καλαίσθητο και φιλικό χώρο όπου κάθε επίσκεψη είναι στιγμή χαλάρωσης.
+            Το <strong>The HairLab Barbershop</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου ανδρική περιποίηση σε έναν καθαρό, καλαίσθητο και φιλικό χώρο όπου κάθε επίσκεψη είναι στιγμή χαλάρωσης.
           </p>
           <p>
             Με έδρα το <strong>Γκύζη</strong> (Αμφείας 5), συνδυάζουμε τις κλασικές τεχνικές κουρέματος και ξυρίσματος με τα σύγχρονα trends (skin fades, crops, textured styles). Κάθε κούρεμα προσαρμόζεται στο σχήμα του προσώπου και το προσωπικό σας στυλ.
@@ -1710,7 +1619,7 @@
           <div class="about-highlights">
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
-              <span>Εξατομικευμένο κούρεμα &amp; στυλ</span>
+              <span>Εξατομικευμένο κούρεμα & στυλ</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
@@ -1718,7 +1627,7 @@
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
-              <span>Άριστη υγιεινή &amp; αποστείρωση</span>
+              <span>Άριστη υγιεινή & αποστείρωση</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
@@ -1738,7 +1647,7 @@
           <div class="eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ</div>
           <h2 class="section-title">Κλείστε το επόμενο ραντεβού σας</h2>
           <p class="section-subtitle">
-            Συμπληρώστε τη φόρμα για ραντεβού ή περάστε από το κομμωτήριό μας στο Γκύζη. Θα χαρούμε να σας περιποιηθούμε.
+            Περάστε από το κομμωτήριό μας στο Γκύζη ή επικοινωνήστε μαζί μας. Θα χαρούμε να σας περιποιηθούμε.
           </p>
         </div>
 
@@ -1763,7 +1672,7 @@
                 </div>
                 <div>
                   <div class="info-label">Τηλέφωνο</div>
-                  <div class="info-value">+30 210 000 0000</div>
+                  <div class="info-value">+30 6909600146 & 6978282405</div>
                   <div class="info-hint">Καλέστε μας για άμεσο ραντεβού</div>
                 </div>
               </div>
@@ -1774,8 +1683,8 @@
                 </div>
                 <div>
                   <div class="info-label">Ηλεκτρονικό Ταχυδρομείο</div>
-                  <div class="info-value">info@hairlab-example.gr</div>
-                  <div class="info-hint">Για ερωτήσεις &amp; ραντεβού</div>
+                  <div class="info-value">aymanalshawishe666@gmail.com</div>
+                  <div class="info-hint">Για ερωτήσεις & ραντεβού</div>
                 </div>
               </div>
 
@@ -1785,8 +1694,8 @@
                 </div>
                 <div>
                   <div class="info-label">Ωράριο Λειτουργίας</div>
-                  <div class="info-value">Τρίτη – Παρασκευή: 10:00 – 20:00</div>
-                  <div class="info-hint">Σάββατο: 09:30 – 17:00 • Κυριακή &amp; Δευτέρα: Κλειστά</div>
+                  <div class="info-value">Δευτέρα–Σάββατο 10:00–21:00</div>
+                  <div class="info-hint">Δευτέρα–Σάββατο 10:00–21:00</div>
                 </div>
               </div>
             </div>
@@ -1794,10 +1703,10 @@
             <!-- Embedded Map centered on Gyzi, Athens -->
             <div class="map-wrapper">
               <iframe
-                title="Χάρτης Γκύζη, Αθήνα"
+                title="Χάρτης The HairLab — Αμφείας 5, Γκύζη, Αθήνα"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.app.goo.gl/CShsACPtm2MHUu8i9">
+                src="https://www.google.com/maps?q=%CE%91%CE%BC%CF%86%CE%B5%CE%AF%CE%B1%CF%82+5,+%CE%91%CE%B8%CE%AE%CE%BD%CE%B1+114+76&hl=el&z=16&output=embed">
               </iframe>
               <a
                 href="https://maps.app.goo.gl/CShsACPtm2MHUu8i9"
@@ -1808,97 +1717,6 @@
                 <span>Γκύζη, Αθήνα</span>
               </a>
             </div>
-          </div>
-
-          <!-- Interactive Validated Contact Form -->
-          <div class="contact-form-card reveal">
-            <h3 style="font-size:1.35rem;margin-bottom:0.35rem;">Κράτηση Ραντεβού / Μήνυμα</h3>
-            <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.65rem;">
-              Όλα τα πεδία με αστερίσκο (*) είναι υποχρεωτικά.
-            </p>
-
-            <form id="contactForm" novalidate>
-              <div class="form-row">
-                <div class="form-group" id="group-name">
-                  <label for="fullName" class="form-label">Ονοματεπώνυμο *</label>
-                  <input
-                    type="text"
-                    id="fullName"
-                    name="fullName"
-                    class="form-control"
-                    placeholder="π.χ. Γιώργος Παπαδόπουλος"
-                    required
-                  />
-                  <span class="error-message">Παρακαλούμε εισάγετε το ονοματεπώνυμό σας.</span>
-                </div>
-
-                <div class="form-group" id="group-phone">
-                  <label for="phone" class="form-label">Τηλέφωνο</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    class="form-control"
-                    placeholder="π.χ. 690 000 0000"
-                  />
-                  <span class="error-message">Παρακαλούμε εισάγετε έγκυρο αριθμό τηλεφώνου.</span>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group" id="group-email">
-                  <label for="email" class="form-label">Email *</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    class="form-control"
-                    placeholder="π.χ. onoma@example.gr"
-                    required
-                  />
-                  <span class="error-message">Παρακαλούμε εισάγετε μια έγκυρη διεύθυνση email.</span>
-                </div>
-
-                <div class="form-group" id="group-package">
-                  <label for="packageSelect" class="form-label">Υπηρεσία / Πακέτο</label>
-                  <select id="packageSelect" name="packageSelect" class="form-control">
-                    <option value="Γενικό Ενδιαφέρον">Γενικό Ενδιαφέρον / Ραντεβού</option>
-                    <option value="Basic — Περιποίηση Γενειάδας / Φρεσκάρισμα (5€)">Basic — Περιποίηση Γενειάδας / Φρεσκάρισμα (5€)</option>
-                    <option value="Standard — Ανδρικό Κούρεμα (10€)">Standard — Ανδρικό Κούρεμα (10€)</option>
-                    <option value="Premium — Κούρεμα & Περιποίηση Γενειάδας (15€)">Premium — Κούρεμα &amp; Περιποίηση Γενειάδας (15€)</option>
-                    <option value="Ανδρικό Κούρεμα & Styling">Ανδρικό Κούρεμα &amp; Styling</option>
-                    <option value="Skin Fade & Taper">Skin Fade &amp; Taper</option>
-                    <option value="Περιποίηση Γενειάδας & Ξύρισμα">Περιποίηση Γενειάδας &amp; Ξύρισμα</option>
-                    <option value="Παιδικό & Εφηβικό Κούρεμα">Παιδικό &amp; Εφηβικό Κούρεμα</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-group" id="group-message">
-                <label for="message" class="form-label">Μήνυμα *</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  class="form-control"
-                  placeholder="Γράψτε μας ποια μέρα και ώρα προτιμάτε για το ραντεβού σας ή ό,τι άλλο χρειάζεστε..."
-                  required
-                ></textarea>
-                <span class="error-message">Παρακαλούμε γράψτε ένα σύντομο μήνυμα (τουλάχιστον 10 χαρακτήρες).</span>
-              </div>
-
-              <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">
-                <span>Αποστολή Αιτήματος</span>
-                <i data-lucide="send" style="width:17px;height:17px;"></i>
-              </button>
-
-              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-                <i data-lucide="check-circle" style="width:20px;height:20px;flex-shrink:0;margin-top:2px;"></i>
-                <div>
-                  <strong>Το αίτημά σας καταχωρήθηκε επιτυχώς!</strong><br />
-                  Ευχαριστούμε που επικοινωνήσατε με το <strong>HairLab Barbershop</strong>. Θα επικοινωνήσουμε μαζί σας σύντομα για επιβεβαίωση.
-                </div>
-              </div>
-            </form>
           </div>
         </div>
       </div>
@@ -1914,10 +1732,10 @@
         <div>
           <a href="#top" class="brand">
             <span class="brand-emblem" aria-hidden="true"></span>
-            <span>HairLab</span>
+            <span>The HairLab</span>
           </a>
           <p class="footer-desc">
-            Ανδρικό κομμωτήριο &amp; barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade και περιποίηση γενειάδας.
+            Ανδρικό και Γυναικειο κομμωτήριο & barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, styling και περιποίηση γενειάδας.
           </p>
         </div>
 
@@ -1935,8 +1753,8 @@
           <h4 class="footer-heading">Επικοινωνία</h4>
           <ul class="footer-links">
             <li>Αμφείας 5, Γκύζη 114 76, Αθήνα</li>
-            <li>Τηλ: +30 210 000 0000</li>
-            <li>Email: info@hairlab-example.gr</li>
+            <li>Τηλ: +30 6909600146 & 6978282405</li>
+            <li>Email: aymanalshawishe666@gmail.com</li>
             <li>Τρί–Παρ: 10:00–20:00 • Σάβ: 09:30–17:00</li>
           </ul>
         </div>
@@ -1944,14 +1762,30 @@
         <div>
           <h4 class="footer-heading">Κοινωνικά Δίκτυα</h4>
           <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:1rem;">
-            Ακολουθήστε μας (ενδεικτικοί σύνδεσμοι):
+            Ακολουθήστε μας:
           </p>
           <div class="social-row">
-            <a href="#contact" class="social-btn" aria-label="Instagram (Ενδεικτικό)">
-              <i data-lucide="instagram" style="width:18px;height:18px;"></i>
+<a
+              href="https://www.instagram.com/thehairlab_athens?avpt=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="Instagram The HairLab Athens">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
             </a>
-            <a href="#contact" class="social-btn" aria-label="LinkedIn (Ενδεικτικό)">
-              <i data-lucide="linkedin" style="width:18px;height:18px;"></i>
+              <a
+              href="https://www.facebook.com/p/The-hair-lab-61562998600597/?locale=el_GR"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="Facebook The HairLab">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
             </a>
             <a href="#contact" class="social-btn" aria-label="Facebook (Ενδεικτικό)">
               <i data-lucide="facebook" style="width:18px;height:18px;"></i>
@@ -1961,8 +1795,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="currentYear">2026</span> HairLab Barbershop — Γκύζη, Αθήνα. Όλα τα δικαιώματα διατηρούνται.</span>
-        <span>Ανδρικό Κομμωτήριο &amp; Grooming • Γκύζη, Αθήνα.</span>
+        <span>© <span id="currentYear">2026</span> The HairLab — Γκύζη, Αθήνα. All rights reserved.</span>
+        <span>Ανδρικό & Γυναικειο Κομμωτήριο • Γκύζη, Αθήνα.</span>
       </div>
     </div>
   </footer>
@@ -2056,113 +1890,6 @@
       );
 
       revealEls.forEach((el) => observer.observe(el));
-
-      // 6. Pre-select Package / Service when clicking CTA buttons
-      const packageSelect = document.getElementById('packageSelect');
-      const packageTriggers = document.querySelectorAll('[data-select-package]');
-
-      packageTriggers.forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const chosen = trigger.getAttribute('data-select-package');
-          if (packageSelect && chosen) {
-            packageSelect.value = chosen;
-          }
-        });
-      });
-
-      // 7. Contact Form Validation & Submission Feedback
-      const contactForm = document.getElementById('contactForm');
-      const fullNameInput = document.getElementById('fullName');
-      const phoneInput = document.getElementById('phone');
-      const emailInput = document.getElementById('email');
-      const messageInput = document.getElementById('message');
-      const submitBtn = document.getElementById('submitBtn');
-      const formSuccess = document.getElementById('formSuccess');
-
-      const setFieldError = (input, groupId, isInvalid) => {
-        const group = document.getElementById(groupId);
-        if (!group) return;
-        if (isInvalid) {
-          group.classList.add('has-error');
-          input.classList.add('invalid');
-        } else {
-          group.classList.remove('has-error');
-          input.classList.remove('invalid');
-        }
-      };
-
-      const validateForm = () => {
-        let valid = true;
-
-        // Name validation
-        if (fullNameInput.value.trim().length < 2) {
-          setFieldError(fullNameInput, 'group-name', true);
-          valid = false;
-        } else {
-          setFieldError(fullNameInput, 'group-name', false);
-        }
-
-        // Optional phone validation (if entered, must contain at least 8 digits)
-        const phoneVal = phoneInput.value.trim();
-        if (phoneVal.length > 0 && phoneVal.replace(/\D/g, '').length < 8) {
-          setFieldError(phoneInput, 'group-phone', true);
-          valid = false;
-        } else {
-          setFieldError(phoneInput, 'group-phone', false);
-        }
-
-        // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(emailInput.value.trim())) {
-          setFieldError(emailInput, 'group-email', true);
-          valid = false;
-        } else {
-          setFieldError(emailInput, 'group-email', false);
-        }
-
-        // Message validation
-        if (messageInput.value.trim().length < 10) {
-          setFieldError(messageInput, 'group-message', true);
-          valid = false;
-        } else {
-          setFieldError(messageInput, 'group-message', false);
-        }
-
-        return valid;
-      };
-
-      // Clear error live on input
-      [
-        [fullNameInput, 'group-name'],
-        [phoneInput, 'group-phone'],
-        [emailInput, 'group-email'],
-        [messageInput, 'group-message'],
-      ].forEach(([input, groupId]) => {
-        input.addEventListener('input', () => {
-          setFieldError(input, groupId, false);
-        });
-      });
-
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        formSuccess.classList.remove('visible');
-
-        if (!validateForm()) return;
-
-        // Simulate smooth sending state
-        const originalHTML = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Αποστολή...</span>';
-
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalHTML;
-          if (window.lucide) window.lucide.createIcons();
-
-          contactForm.reset();
-          formSuccess.classList.add('visible');
-        }, 650);
-      });
     });
   </script>
 </body>
