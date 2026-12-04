@@ -1139,7 +1139,7 @@
       border: 1px solid var(--border-hairline);
       background: var(--bg-primary);
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1158,10 +1158,16 @@
     }
 
     .slot-btn:disabled {
-      opacity: 0.38;
-      text-decoration: line-through;
+      opacity: 0.5;
       cursor: not-allowed;
       background: var(--bg-secondary);
+    }
+
+    .slot-btn.booked-slot {
+      background: #FDECEC;
+      border-color: #E59A9A;
+      color: #8B1E1E;
+      opacity: 0.85;
     }
 
     .summary-box {
@@ -2473,8 +2479,7 @@
        VANILLA JAVASCRIPT: UI + SMART BOOKING ENGINE
        ======================================================================== -->
   <script>
-    // ΕΠΙΚΟΛΛΗΣΕ ΕΔΩ ΤΟ GOOGLE APPS SCRIPT WEB APP URL (π.χ. 'https://script.google.com/macros/s/XXXX/exec')
-    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbyOH3LKKbWttmUgGxmZpAoTmXHgeDp-S2SopwLgsdgkPxB7eDJxcnuO4iUSvGmB3QPz/exec';
+    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbzxCpjM6cMf7Wu3SxpO4qHrOVMdy75tzKvuQVjuFdHbBmidToQFlKv0bnpVbFfJwi5O4w/exec';
 
     const SERVICES_CATALOG = [
       // 1. Άνδρες, Έφηβοι & Παιδιά -> Aiman (10:00 - 21:00)
@@ -2517,7 +2522,6 @@
       const yearEl = document.getElementById('currentYear');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Sticky Navbar & Active Links
       const navbar = document.getElementById('navbar');
       const sections = document.querySelectorAll('section[id]');
       const navLinks = document.querySelectorAll('.nav-link');
@@ -2541,7 +2545,6 @@
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      // Mobile Drawer
       const menuToggle = document.getElementById('menuToggle');
       const menuClose = document.getElementById('menuClose');
       const mobileDrawer = document.getElementById('mobileDrawer');
@@ -2568,7 +2571,6 @@
       });
       mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
-      // Scroll Reveal
       const revealEls = document.querySelectorAll('.reveal');
       const observer = new IntersectionObserver(
         (entries) => {
@@ -2583,7 +2585,6 @@
       );
       revealEls.forEach((el) => observer.observe(el));
 
-      // Catalog Tabs Filter
       const catalogTabs = document.querySelectorAll('.catalog-tab');
       const catalogBlocks = document.querySelectorAll('.catalog-block');
 
@@ -2627,7 +2628,6 @@
       let selectedStartMin = null;
       let existingBookings = [];
 
-      // Format minutes <-> HH:MM
       const minToTime = (mins) => {
         const h = String(Math.floor(mins / 60)).padStart(2, '0');
         const m = String(mins % 60).padStart(2, '0');
@@ -2639,7 +2639,6 @@
         return h * 60 + m;
       };
 
-      // Render service checkboxes grouped by category
       const categories = [...new Set(SERVICES_CATALOG.map((s) => s.category))];
       categories.forEach((cat) => {
         const groupDiv = document.createElement('div');
@@ -2687,14 +2686,12 @@
         bookingServicesContainer.appendChild(groupDiv);
       });
 
-      // Quick "Κράτηση" buttons in the pricing catalog
       document.querySelectorAll('[data-select-service]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.selectService;
           const targetSrv = SERVICES_CATALOG.find((s) => s.id === id);
           if (!targetSrv) return;
 
-          // Αν έχει επιλεγεί υπηρεσία άλλου επαγγελματία, καθαρίζουμε την προηγούμενη επιλογή
           const currentSelected = SERVICES_CATALOG.filter((s) => selectedServiceIds.has(s.id));
           if (currentSelected.some((s) => s.staff !== targetSrv.staff)) {
             selectedServiceIds.clear();
@@ -2719,10 +2716,9 @@
         });
       };
 
-      // Initialize Date picker (today or next valid Mon-Sat)
       const getNextWorkingDateStr = () => {
         const d = new Date();
-        if (d.getDay() === 0) d.setDate(d.getDate() + 1); // Αν είναι Κυριακή, Δευτέρα
+        if (d.getDay() === 0) d.setDate(d.getDate() + 1);
         return d.toISOString().split('T')[0];
       };
 
@@ -2735,7 +2731,6 @@
         updateBookingState();
       });
 
-      // Fetch booked slots from Google Sheet (or localStorage fallback)
       const fetchBookedSlots = async (dateStr) => {
         if (!dateStr) {
           existingBookings = [];
@@ -2812,11 +2807,7 @@
 
         for (let start = schedule.startMin; start + totalDuration <= schedule.endMin; start += SLOT_STEP_MINUTES) {
           const end = start + totalDuration;
-
-          // Αποκλεισμός περασμένων ωρών αν είναι σήμερα
           const isPastToday = dateStr === todayStr && start <= currentMinutesNow + 15;
-
-          // Έλεγχος επικάλυψης με υπάρχοντα ραντεβού του ίδιου επαγγελματία
           const isOverlapping = staffBookings.some((b) => {
             const bStart = timeToMin(b.start);
             const bEnd = timeToMin(b.end);
@@ -2828,7 +2819,7 @@
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'slot-btn';
+          btn.className = 'slot-btn' + (isOverlapping ? ' booked-slot' : '');
           btn.textContent = isOverlapping ? `${minToTime(start)} (Κλειστό)` : minToTime(start);
           btn.disabled = disabled;
 
@@ -2907,7 +2898,7 @@
         updateSummaryBox();
       };
 
-// Form Submission
+      // Form Submission
       bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         bookingFeedback.className = 'booking-alert';
@@ -2997,45 +2988,6 @@
         }
       });
 
-        submitBookingBtn.disabled = true;
-        submitBookingBtn.querySelector('span').textContent = 'Καταχώρηση...';
-
-        try {
-          if (BOOKING_API_URL) {
-            const res = await fetch(BOOKING_API_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload)
-            });
-            const result = await res.json();
-
-            if (!result.ok) {
-              throw new Error(result.error || 'Αδυναμία καταχώρησης ραντεβού.');
-            }
-          } else {
-            // Local demo fallback μέχρι να συνδεθεί το BOOKING_API_URL
-            const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
-            local.push(payload);
-            localStorage.setItem('hairlab_demo_bookings', JSON.stringify(local));
-          }
-
-          bookingFeedback.className = 'booking-alert success show';
-          bookingFeedback.innerHTML = `<strong>Το ραντεβού σας καταχωρήθηκε!</strong><br>Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${payload.date}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>.`;
-
-          selectedStartMin = null;
-          bookingForm.reset();
-          await fetchBookedSlots(dateStr);
-          updateBookingState();
-        } catch (err) {
-          bookingFeedback.className = 'booking-alert error show';
-          bookingFeedback.textContent = err.message || 'Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.';
-        } finally {
-          submitBookingBtn.disabled = false;
-          submitBookingBtn.querySelector('span').textContent = 'Επιβεβαίωση Ραντεβού';
-        }
-      });
-
-      // Initial load
       fetchBookedSlots(bookingDateInput.value).then(() => updateBookingState());
     });
   </script>
