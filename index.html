@@ -258,7 +258,7 @@
       justify-content: space-between;
     }
 
-    /* Brand Emblem (Pure CSS Architectural Monogram) */
+    /* Brand Emblem & Store Logo */
     .brand {
       display: inline-flex;
       align-items: center;
@@ -270,40 +270,20 @@
       color: var(--text-primary);
     }
 
-    .brand-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--text-primary) 0%, #2C2F36 100%);
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      transition: transform 0.35s var(--transition-smooth);
-    }
-
-    .brand:hover .brand-emblem {
-      transform: rotate(-4deg) scale(1.04);
-    }
-
-    .brand-emblem::before {
-      content: "";
-      width: 14px;
-      height: 14px;
-      border: 2px solid #FAF9F6;
-      border-radius: 3px;
-      transform: rotate(45deg);
-    }
-
-    .brand-emblem::after {
-      content: "";
-      position: absolute;
-      bottom: -3px;
-      right: -3px;
-      width: 12px;
-      height: 12px;
+    .brand-logo-img {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--accent-primary);
+      object-fit: cover;
+      border: 1.5px solid var(--border-hairline);
+      background: #FFFFFF;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--transition-smooth), border-color 0.25s ease;
+    }
+
+    .brand:hover .brand-logo-img {
+      transform: scale(1.05);
+      border-color: var(--accent-primary);
     }
 
     .nav-links {
@@ -567,6 +547,20 @@
       overflow: hidden;
     }
 
+    .arch-dome-logo {
+      position: absolute;
+      top: 1.15rem;
+      left: 1.25rem;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      background: #FFFFFF;
+      z-index: 2;
+    }
+
     .arch-dome::before {
       content: "";
       position: absolute;
@@ -595,6 +589,8 @@
       letter-spacing: 0.12em;
       color: rgba(255, 255, 255, 0.75);
       margin-bottom: 0.25rem;
+      position: relative;
+      z-index: 2;
     }
 
     .arch-dome-title {
@@ -602,6 +598,8 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: #FFFFFF;
+      position: relative;
+      z-index: 2;
     }
 
     .arch-metrics {
@@ -1073,9 +1071,8 @@
       margin-bottom: 1rem;
     }
 
-    .footer .brand-emblem {
-      background: linear-gradient(135deg, #2C2F36 0%, #3E424C 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .footer .brand-logo-img {
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .footer-desc {
@@ -1235,7 +1232,11 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="The HairLab Barbershop Αρχική">
-        <span class="brand-emblem" aria-hidden="true"></span>
+        <img
+          src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
+          alt="Λογότυπο The HairLab"
+          class="brand-logo-img"
+        />
         <span>The HairLab</span>
       </a>
 
@@ -1265,7 +1266,11 @@
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <span class="brand">
-            <span class="brand-emblem" aria-hidden="true"></span>
+            <img
+              src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
+              alt="Λογότυπο The HairLab"
+              class="brand-logo-img"
+            />
             <span>The HairLab</span>
           </span>
           <button class="menu-toggle" id="menuClose" aria-label="Κλείσιμο μενού" style="display:inline-flex;">
@@ -1346,6 +1351,11 @@
         <div class="hero-visual reveal">
           <div class="arch-frame">
             <div class="arch-dome">
+              <img
+                src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
+                alt="Λογότυπο The HairLab Barbershop"
+                class="arch-dome-logo"
+              />
               <span class="arch-dome-tag">The HairLab Barbershop • Αθήνα</span>
               <div class="arch-dome-title">Σύγχρονο Ανδρικό Κούρεμα & Γυναικειο</div>
             </div>
@@ -1731,7 +1741,11 @@
       <div class="footer-grid">
         <div>
           <a href="#top" class="brand">
-            <span class="brand-emblem" aria-hidden="true"></span>
+            <img
+              src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
+              alt="Λογότυπο The HairLab"
+              class="brand-logo-img"
+            />
             <span>The HairLab</span>
           </a>
           <p class="footer-desc">
@@ -1765,7 +1779,7 @@
             Ακολουθήστε μας:
           </p>
           <div class="social-row">
-<a
+            <a
               href="https://www.instagram.com/thehairlab_athens?avpt=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noopener noreferrer"
@@ -1777,7 +1791,7 @@
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
             </a>
-              <a
+            <a
               href="https://www.facebook.com/p/The-hair-lab-61562998600597/?locale=el_GR"
               target="_blank"
               rel="noopener noreferrer"
