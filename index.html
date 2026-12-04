@@ -2907,7 +2907,7 @@
         updateSummaryBox();
       };
 
-      // Form Submission
+// Form Submission
       bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         bookingFeedback.className = 'booking-alert';
@@ -2936,18 +2936,66 @@
           return;
         }
 
-        const payload = {
-          date: dateStr,
-          start: minToTime(selectedStartMin),
-          end: minToTime(selectedStartMin + totalDuration),
-          duration: totalDuration,
-          staff: staffs[0],
-          services: items.map((i) => i.name).join(', '),
-          priceText,
-          customerName,
-          customerPhone,
-          notes
-        };
+        submitBookingBtn.disabled = true;
+        submitBookingBtn.querySelector('span').textContent = 'Έλεγχος & Καταχώρηση...';
+
+        try {
+          await fetchBookedSlots(dateStr);
+          const stillTaken = existingBookings
+            .filter((b) => b.staff === staffs[0])
+            .some((b) => selectedStartMin < timeToMin(b.end) && (selectedStartMin + totalDuration) > timeToMin(b.start));
+
+          if (stillTaken) {
+            selectedStartMin = null;
+            updateBookingState();
+            throw new Error('Η ώρα αυτή μόλις έκλεισε από άλλο ραντεβού. Επιλέξτε άλλη διαθέσιμη ώρα.');
+          }
+
+          const payload = {
+            date: dateStr,
+            start: minToTime(selectedStartMin),
+            end: minToTime(selectedStartMin + totalDuration),
+            duration: totalDuration,
+            staff: staffs[0],
+            services: items.map((i) => i.name).join(', '),
+            priceText,
+            customerName,
+            customerPhone,
+            notes
+          };
+
+          if (BOOKING_API_URL) {
+            const res = await fetch(BOOKING_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+
+            if (!result.ok) {
+              throw new Error(result.error || 'Αδυναμία καταχώρησης ραντεβού.');
+            }
+          } else {
+            const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
+            local.push(payload);
+            localStorage.setItem('hairlab_demo_bookings', JSON.stringify(local));
+          }
+
+          bookingFeedback.className = 'booking-alert success show';
+          bookingFeedback.innerHTML = `<strong>Το ραντεβού σας καταχωρήθηκε!</strong><br>Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${payload.date}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>.`;
+
+          selectedStartMin = null;
+          bookingForm.reset();
+          await fetchBookedSlots(dateStr);
+          updateBookingState();
+        } catch (err) {
+          bookingFeedback.className = 'booking-alert error show';
+          bookingFeedback.textContent = err.message || 'Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.';
+        } finally {
+          submitBookingBtn.disabled = false;
+          submitBookingBtn.querySelector('span').textContent = 'Επιβεβαίωση Ραντεβού';
+        }
+      });
 
         submitBookingBtn.disabled = true;
         submitBookingBtn.querySelector('span').textContent = 'Καταχώρηση...';
