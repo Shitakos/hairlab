@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HairLab — Γκύζη, Αθήνα | Σύγχρονες Λύσεις &amp; Στρατηγική</title>
+  <meta name="description" content="Η Aimen στο Γκύζη, Αθήνα προσφέρει σύγχρονες, εξατομικευμένες υπηρεσίες υψηλής αισθητικής και αξιοπιστίας." />
+
+  <!-- Google Fonts with full Greek character support (Manrope & Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & ARCHITECTURAL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-primary: #FAF9F6;         /* Warm Alabaster / Ivory */
+      --bg-secondary: #F2EFE9;       /* Warm Limestone */
+      --bg-card: #FFFFFF;            /* Crisp Surface */
+      --bg-glass: rgba(250, 249, 246, 0.84);
+
+      --text-primary: #141518;       /* Deep Obsidian Charcoal */
+      --text-secondary: #5A5F69;     /* Muted Slate */
+      --text-muted: #828792;         /* Soft Ash */
+
+      --accent-primary: #B86B43;     /* Burnished Aegean Bronze / Terracotta */
+      --accent-hover: #9E5733;       /* Deep Terracotta */
+      --accent-soft: rgba(184, 107, 67, 0.10);
+      --accent-border: rgba(184, 107, 67, 0.35);
+
+      --border-hairline: #E6E2DA;    /* Subtle Warm Hairline */
+      --shadow-sm: 0 4px 20px -4px rgba(20, 21, 24, 0.04);
+      --shadow-md: 0 16px 40px -12px rgba(20, 21, 24, 0.08);
+      --shadow-lg: 0 24px 60px -15px rgba(184, 107, 67, 0.14);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+
+      --font-heading: 'Manrope', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & ARCHITECTURAL BACKGROUND GRID
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Subtle architectural hairline grid background */
+    .architectural-grid {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(20, 21, 24, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 21, 24, 0.025) 1px, transparent 1px);
+    }
+
+    /* Section Headers */
+    .section-header {
+      max-width: 680px;
+      margin: 0 auto 3.75rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .indicative-note {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(20, 21, 24, 0.03);
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       4. BUTTONS & MICRO-INTERACTIONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s var(--transition-smooth);
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(20, 21, 24, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary);
+      box-shadow: 0 12px 24px -6px rgba(184, 107, 67, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(184, 107, 67, 0.38);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       5. STICKY NAVIGATION BAR & MOBILE DRAWER
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.15rem 0;
+      transition: all 0.35s var(--transition-smooth);
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      padding: 0.8rem 0;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border-hairline);
+      box-shadow: 0 4px 24px -8px rgba(20, 21, 24, 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Brand Emblem (Pure CSS Architectural Monogram) */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, #2C2F36 100%);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .brand:hover .brand-emblem {
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .brand-emblem::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 2px solid #FAF9F6;
+      border-radius: 3px;
+      transform: rotate(45deg);
+    }
+
+    .brand-emblem::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent-primary);
+      border-radius: 2px;
+      transition: width 0.3s var(--transition-smooth);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(20, 21, 24, 0.38);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(85vw, 340px);
+      height: 100%;
+      background: var(--bg-primary);
+      border-left: 1px solid var(--border-hairline);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .mobile-drawer.open .mobile-panel {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 0.85rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mobile-nav-list a:hover {
+      background: var(--bg-secondary);
+      color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION & PURE CSS ARCHITECTURAL ART
+       ========================================================================== */
+    .hero {
+      padding: 9.5rem 0 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient floating warm orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-orb-1 {
+      width: 440px;
+      height: 440px;
+      background: rgba(184, 107, 67, 0.13);
+      top: -90px;
+      right: -80px;
+      animation: floatSlow 12s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-2 {
+      width: 360px;
+      height: 360px;
+      background: rgba(214, 198, 178, 0.32);
+      bottom: -80px;
+      left: -100px;
+      animation: floatSlow 15s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-24px, 28px) scale(1.06); }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      color: var(--accent-primary);
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 2.15rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .trust-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    /* Pure CSS Architectural Composition (Right Column) */
+    .hero-visual {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arch-frame {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #FFFFFF 0%, #F5F2EB 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative geometric arch inside card */
+    .arch-dome {
+      width: 100%;
+      height: 185px;
+      border-radius: 140px 140px 16px 16px;
+      background: linear-gradient(135deg, #1E2025 0%, #31353E 55%, #B86B43 135%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .arch-dome::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .arch-dome::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .arch-dome-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-dome-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .arch-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .arch-metric-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      transition: transform 0.3s var(--transition-smooth), border-color 0.3s ease;
+    }
+
+    .arch-metric-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-border);
+    }
+
+    .arch-metric-value {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .arch-metric-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Floating badge on architectural card */
+    .floating-pill {
+      position: absolute;
+      bottom: 18px;
+      left: -18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 0.65rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: var(--shadow-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      animation: floatBadge 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    /* ==========================================================================
+       7. SERVICES SECTION
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.35s var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--transition-smooth);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.4rem;
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .service-title {
+      font-size: 1.18rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .service-desc {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      transition: gap 0.25s ease;
+    }
+
+    .service-card:hover .service-link {
+      gap: 0.65rem;
+    }
+
+    /* ==========================================================================
+       8. PRICING SECTION
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2.35rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.35s var(--transition-smooth);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--accent-primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      right: 1.75rem;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 16px -4px rgba(184, 107, 67, 0.45);
+    }
+
+    .plan-name {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .plan-tagline {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .price-amount {
+      font-family: var(--font-heading);
+      font-size: 2.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .price-period {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-features li i {
+      color: var(--accent-primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       9. ABOUT SECTION
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: linear-gradient(145deg, #181A1F 0%, #2A2D35 100%);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 107, 67, 0.35) 0%, transparent 70%);
+      top: -60px;
+      right: -60px;
+    }
+
+    .about-quote {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-text {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.75;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+      margin-top: 1.75rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .highlight-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       10. LOCATION & CONTACT SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .info-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Stylized Map Container */
+    .map-wrapper {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      position: relative;
+      height: 230px;
+      background: var(--bg-secondary);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(20%) contrast(98%);
+    }
+
+    .map-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Contact Form */
+    .contact-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-control.invalid {
+      border-color: #C93B3B;
+      background: #FFF9F9;
+    }
+
+    .error-message {
+      display: none;
+      font-size: 0.8rem;
+      color: #C93B3B;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .form-group.has-error .error-message {
+      display: block;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Success Banner */
+    .form-success {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: #F1F8F4;
+      border: 1px solid #B7DEC6;
+      color: #1E5E3A;
+      font-size: 0.92rem;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .form-success.visible {
+      display: flex;
+      animation: fadeUp 0.4s var(--transition-smooth);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .footer {
+      background: #141518;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4.5rem 0 2.25rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer .brand {
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    .footer .brand-emblem {
+      background: linear-gradient(135deg, #2C2F36 0%, #3E424C 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-desc {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 300px;
+      line-height: 1.7;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.68);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      transition: all 0.25s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ==========================================================================
+       12. SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-desktop-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 7.75rem 0 4.5rem;
+      }
+
+      .section {
+        padding: 4.5rem 0;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row,
+      .about-highlights,
+      .about-pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-pill {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Aimen Αρχική">
+        <span class="brand-emblem" aria-hidden="true"></span>
+        <span>Aimen</span>
+      </a>
+
+      <nav aria-label="Κύρια πλοήγηση">
+        <ul class="nav-links">
+          <li><a href="#services" class="nav-link">Υπηρεσίες</a></li>
+          <li><a href="#pricing" class="nav-link">Τιμοκατάλογος</a></li>
+          <li><a href="#about" class="nav-link">Σχετικά</a></li>
+          <li><a href="#contact" class="nav-link">Επικοινωνία</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm nav-desktop-cta" data-select-package="Γενικό Ενδιαφέρον">
+          Κλείστε Ραντεβού
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
+          <i data-lucide="menu" style="width:22px;height:22px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-panel">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="brand">
+            <span class="brand-emblem" aria-hidden="true"></span>
+            <span>Aimen</span>
+          </span>
+          <button class="menu-toggle" id="menuClose" aria-label="Κλείσιμο μενού" style="display:inline-flex;">
+            <i data-lucide="x" style="width:20px;height:20px;"></i>
+          </button>
+        </div>
+
+        <ul class="mobile-nav-list">
+          <li><a href="#services" class="mobile-link">Υπηρεσίες</a></li>
+          <li><a href="#pricing" class="mobile-link">Τιμοκατάλογος</a></li>
+          <li><a href="#about" class="mobile-link">Σχετικά</a></li>
+          <li><a href="#contact" class="mobile-link">Επικοινωνία</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <a href="#contact" class="btn btn-primary mobile-link" style="width:100%;" data-select-package="Γενικό Ενδιαφέρον">
+          Κλείστε Ραντεβού
+        </a>
+        <p style="font-size:0.8rem;color:var(--text-muted);text-align:center;margin-top:0.85rem;">
+          Γκύζη, Αθήνα • Δευ–Παρ 09:00–18:00
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <main id="top">
+    <section class="hero architectural-grid">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Content -->
+        <div class="reveal">
+          <div class="eyebrow">
+            <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • ΣΥΓΧΡΟΝΕΣ ΛΥΣΕΙΣ</span>
+          </div>
+
+          <h1 class="hero-title">
+            Σχεδιάζουμε το μέλλον της επιχείρησής σας με <span>ακρίβεια</span> και αισθητική.
+          </h1>
+
+          <p class="hero-desc">
+            Με έδρα το Γκύζη στην Αθήνα, η <strong>Aimen</strong> προσφέρει εξατομικευμένες υπηρεσίες υψηλής ποιότητας, συνδυάζοντας στρατηγική σκέψη, σύγχρονο σχεδιασμό και αξιόπιστη υποστήριξη.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-primary" data-select-package="Γενικό Ενδιαφέρον">
+              <span>Ξεκινήστε Σήμερα</span>
+              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#services" class="btn btn-outline">
+              Δείτε τις Υπηρεσίες
+            </a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="trust-item">
+              <span class="trust-dot"></span>
+              <span>100% Εξατομίκευση</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-dot"></span>
+              <span>Άμεση Υποστήριξη</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-dot"></span>
+              <span>Έδρα στο Γκύζη</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pure-CSS Architectural Composition -->
+        <div class="hero-visual reveal">
+          <div class="arch-frame">
+            <div class="arch-dome">
+              <span class="arch-dome-tag">HairLab Studio • Αθήνα</span>
+              <div class="arch-dome-title">Σύγχρονη Επιχειρηματική Ταυτότητα &amp; Ανάπτυξη</div>
+            </div>
+
+            <div class="arch-metrics">
+              <div class="arch-metric-box">
+                <div class="arch-metric-value">Ποιότητα</div>
+                <div class="arch-metric-label">Προσοχή σε κάθε λεπτομέρεια</div>
+              </div>
+              <div class="arch-metric-box">
+                <div class="arch-metric-value">Διαφάνεια</div>
+                <div class="arch-metric-label">Ξεκάθαρα στάδια συνεργασίας</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-pill">
+            <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--accent-primary);"></i>
+            <span>Αμφείας 5, Αθήνα 114 76</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERVICES SECTION
+         ====================================================================== -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">ΤΙ ΠΡΟΣΦΕΡΟΥΜΕ</div>
+          <h2 class="section-title">Υπηρεσίες σχεδιασμένες για ουσιαστικό αποτέλεσμα</h2>
+          <p class="section-subtitle">
+            Προσεγγίζουμε κάθε έργο με μεθοδικότητα και καθαρή αισθητική, καλύπτοντας τις σύγχρονες ανάγκες επαγγελματιών και επιχειρήσεων.
+          </p>
+          <span class="indicative-note">
+            * Οι παρακάτω υπηρεσίες αποτελούν ενδεικτικά παραδείγματα και προσαρμόζονται στις ανάγκες σας.
+          </span>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon">
+                <i data-lucide="compass" style="width:24px;height:24px;"></i>
+              </div>
+              <h3 class="service-title">Στρατηγική &amp; Συμβουλευτική</h3>
+              <p class="service-desc">
+                Ανάλυση αναγκών, καθορισμός στόχων και οργάνωση ενός πρακτικού πλάνου δράσης για τη βιώσιμη ανάπτυξη της επιχείρησής σας.
+              </p>
+            </div>
+            <a href="#contact" class="service-link" data-select-package="Στρατηγική & Συμβουλευτική">
+              <span>Ζητήστε ενημέρωση</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </a>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon">
+                <i data-lucide="layers" style="width:24px;height:24px;"></i>
+              </div>
+              <h3 class="service-title">Ψηφιακός Σχεδιασμός &amp; Ταυτότητα</h3>
+              <p class="service-desc">
+                Δημιουργία σύγχρονης, μινιμαλιστικής εταιρικής εικόνας και ψηφιακής παρουσίας που εμπνέει εμπιστοσύνη και ξεχωρίζει.
+              </p>
+            </div>
+            <a href="#contact" class="service-link" data-select-package="Ψηφιακός Σχεδιασμός & Ταυτότητα">
+              <span>Ζητήστε ενημέρωση</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </a>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon">
+                <i data-lucide="sliders" style="width:24px;height:24px;"></i>
+              </div>
+              <h3 class="service-title">Ανάπτυξη &amp; Βελτιστοποίηση</h3>
+              <p class="service-desc">
+                Υλοποίηση λειτουργικών λύσεων υψηλής ταχύτητας, προσαρμοσμένων σε κάθε συσκευή, με έμφαση στην ευχρηστία.
+              </p>
+            </div>
+            <a href="#contact" class="service-link" data-select-package="Ανάπτυξη & Βελτιστοποίηση">
+              <span>Ζητήστε ενημέρωση</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </a>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card reveal">
+            <div>
+              <div class="service-icon">
+                <i data-lucide="shield-check" style="width:24px;height:24px;"></i>
+              </div>
+              <h3 class="service-title">Διαχείριση &amp; Υποστήριξη</h3>
+              <p class="service-desc">
+                Συνεχής παρακολούθηση, τακτικές ενημερώσεις και άμεση ανθρώπινη υποστήριξη ώστε να λειτουργείτε χωρίς άγχος.
+              </p>
+            </div>
+            <a href="#contact" class="service-link" data-select-package="Διαχείριση & Υποστήριξη">
+              <span>Ζητήστε ενημέρωση</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRICING SECTION
+         ====================================================================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">ΤΙΜΟΚΑΤΑΛΟΓΟΣ</div>
+          <h2 class="section-title">Ευέλικτα πακέτα συνεργασίας</h2>
+          <p class="section-subtitle">
+            Επιλέξτε το πακέτο που ταιριάζει καλύτερα στο στάδιο της επιχείρησής σας ή ζητήστε μια εξατομικευμένη πρόταση.
+          </p>
+          <span class="indicative-note">
+            * Οι τιμές είναι ενδεικτικές και διαμορφώνονται κατόπιν συνεννόησης (δεν περιλαμβάνεται ΦΠΑ).
+          </span>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Basic Package -->
+          <div class="pricing-card reveal">
+            <div>
+              <h3 class="plan-name">Basic</h3>
+              <p class="plan-tagline">Ιδανικό για νέα ξεκινήματα και βασικές ανάγκες.</p>
+              <div class="plan-price">
+                <span class="price-amount">5€</span>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Αρχική αξιολόγηση &amp; συμβουλευτική</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Βασική ψηφιακή παρουσία &amp; ρύθμιση</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Μηνιαία αναφορά προόδου</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Υποστήριξη μέσω email</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contact" class="btn btn-outline" style="width:100%;" data-select-package="Πακέτο Basic (190€/μήνα)">
+              Επιλογή Basic
+            </a>
+          </div>
+
+          <!-- Standard Package (Highlighted) -->
+          <div class="pricing-card featured reveal">
+            <span class="popular-badge">Προτεινόμενο</span>
+            <div>
+              <h3 class="plan-name">Standard</h3>
+              <p class="plan-tagline">Η ολοκληρωμένη επιλογή για σταθερή ανάπτυξη.</p>
+              <div class="plan-price">
+                <span class="price-amount">10€</span>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Όλα τα οφέλη του πακέτου Basic</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Εξατομικευμένος σχεδιασμός &amp; βελτιστοποίηση</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Δεκαπενθήμερη στρατηγική παρακολούθηση</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Τηλεφωνική &amp; άμεση υποστήριξη</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Προτεραιότητα σε προσαρμογές</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contact" class="btn btn-accent" style="width:100%;" data-select-package="Πακέτο Standard (390€/μήνα)">
+              Επιλογή Standard
+            </a>
+          </div>
+
+          <!-- Premium Package -->
+          <div class="pricing-card reveal">
+            <div>
+              <h3 class="plan-name">Premium</h3>
+              <p class="plan-tagline">Πλήρης κάλυψη και αποκλειστική καθοδήγηση.</p>
+              <div class="plan-price">
+                <span class="price-amount">15€</span>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Όλα τα οφέλη του πακέτου Standard</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Ολιστική διαχείριση &amp; συνεχής εξέλιξη</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Εβδομαδιαίες συναντήσεις (δια ζώσης ή online)</span>
+                </li>
+                <li>
+                  <i data-lucide="check" style="width:18px;height:18px;"></i>
+                  <span>Αποκλειστικός υπεύθυνος έργου</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contact" class="btn btn-outline" style="width:100%;" data-select-package="Πακέτο Premium (690€/μήνα)">
+              Επιλογή Premium
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <!-- Left Architectural Brand Card -->
+        <div class="about-visual reveal">
+          <div class="eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#F3C6AD;">
+            Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ
+          </div>
+          <blockquote class="about-quote">
+            «Πιστεύουμε στις καθαρές λύσεις, την ειλικρινή επικοινωνία και τη διαχρονική αισθητική που σέβεται τον πελάτη.»
+          </blockquote>
+
+          <div class="about-pillars">
+            <div class="pillar-card">
+              <div class="pillar-title">Τοπική Παρουσία</div>
+              <div class="pillar-text">Άμεση επαφή στο κέντρο της Αθήνας, στην περιοχή του Γκύζη.</div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-title">Σύγχρονη Ματιά</div>
+              <div class="pillar-text">Λιτός σχεδιασμός χωρίς περιττή πολυπλοκότητα.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Narrative -->
+        <div class="about-content reveal">
+          <div class="eyebrow">ΣΧΕΤΙΚΑ ΜΕ ΤΟ HAIR LAB</div>
+          <h2 class="section-title">Μια σύγχρονη προσέγγιση με ρίζες στο Γκύζη, Αθήνα</h2>
+          <p>
+            Το <strong>HAIR LAB</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου υπηρεσίες σε επαγγελματίες και επιχειρήσεις που αναζητούν αξιοπιστία, αισθητική αρτιότητα και ουσιαστική συνεργασία.
+          </p>
+          <p>
+            Με έδρα το <strong>Γκύζη</strong>, μία από τις πιο ζωντανές και ιστορικές γειτονιές της Αθήνας, συνδυάζουμε την αμεσότητα της προσωπικής επαφής με σύγχρονες μεθόδους εργασίας. Κάθε συνεργασία αντιμετωπίζεται ξεχωριστά, με σεβασμό στον χρόνο και τους στόχους σας.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
+              <span>Άμεση &amp; ανθρώπινη επικοινωνία</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
+              <span>Ξεκάθαρο χρονοδιάγραμμα</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
+              <span>Υψηλά πρότυπα ποιότητας</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
+              <span>Συνεχής υποστήριξη</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LOCATION & CONTACT SECTION
+         ====================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ</div>
+          <h2 class="section-title">Ας συζητήσουμε για τις ανάγκες σας</h2>
+          <p class="section-subtitle">
+            Συμπληρώστε τη φόρμα επικοινωνίας ή επισκεφθείτε μας στο Γκύζη. Θα χαρούμε να σας εξυπηρετήσουμε.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info & Map -->
+          <div class="contact-info-card reveal">
+            <div class="info-list">
+              <div class="info-row">
+                <div class="info-icon">
+                  <i data-lucide="map-pin" style="width:20px;height:20px;"></i>
+                </div>
+                <div>
+                  <div class="info-label">Διεύθυνση</div>
+                  <div class="info-value">Αμφείας 5, Αθήνα 114 76</div>
+                  <div class="info-hint">Περιοχή Γκύζη — Κέντρο Αθήνας</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon">
+                  <i data-lucide="phone" style="width:20px;height:20px;"></i>
+                </div>
+                <div>
+                  <div class="info-label">Τηλέφωνο</div>
+                  <div class="info-value">+30 210 000 0000</div>
+                  <div class="info-hint">Ενδεικτικός αριθμός επικοινωνίας</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon">
+                  <i data-lucide="mail" style="width:20px;height:20px;"></i>
+                </div>
+                <div>
+                  <div class="info-label">Ηλεκτρονικό Ταχυδρομείο</div>
+                  <div class="info-value">info@hairlab-example.gr</div>
+                  <div class="info-hint">Ενδεικτικό email επικοινωνίας</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon">
+                  <i data-lucide="clock" style="width:20px;height:20px;"></i>
+                </div>
+                <div>
+                  <div class="info-label">Ωράριο Λειτουργίας</div>
+                  <div class="info-value">Δευτέρα – Παρασκευή: 09:00 – 18:00</div>
+                  <div class="info-hint">Σαββατοκύριακο: Κατόπιν ραντεβού</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Embedded Map centered on Gyzi, Athens -->
+            <div class="map-wrapper">
+              <iframe
+                title="Χάρτης Γκύζη, Αθήνα"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.app.goo.gl/CShsACPtm2MHUu8i9">
+              </iframe>
+              <a
+                href="https://maps.app.goo.gl/CShsACPtm2MHUu8i9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-badge">
+                <i data-lucide="external-link" style="width:13px;height:13px;color:var(--accent-primary);"></i>
+                <span>Γκύζη, Αθήνα</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Validated Contact Form -->
+          <div class="contact-form-card reveal">
+            <h3 style="font-size:1.35rem;margin-bottom:0.35rem;">Στείλτε μας μήνυμα</h3>
+            <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.65rem;">
+              Όλα τα πεδία με αστερίσκο (*) είναι υποχρεωτικά.
+            </p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group" id="group-name">
+                  <label for="fullName" class="form-label">Ονοματεπώνυμο *</label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="π.χ. Γιώργος Παπαδόπουλος"
+                    required
+                  />
+                  <span class="error-message">Παρακαλούμε εισάγετε το ονοματεπώνυμό σας.</span>
+                </div>
+
+                <div class="form-group" id="group-phone">
+                  <label for="phone" class="form-label">Τηλέφωνο</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="π.χ. 690 000 0000"
+                  />
+                  <span class="error-message">Παρακαλούμε εισάγετε έγκυρο αριθμό τηλεφώνου.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" id="group-email">
+                  <label for="email" class="form-label">Email *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="π.χ. onoma@example.gr"
+                    required
+                  />
+                  <span class="error-message">Παρακαλούμε εισάγετε μια έγκυρη διεύθυνση email.</span>
+                </div>
+
+                <div class="form-group" id="group-package">
+                  <label for="packageSelect" class="form-label">Ενδιαφέρον / Πακέτο</label>
+                  <select id="packageSelect" name="packageSelect" class="form-control">
+                    <option value="Γενικό Ενδιαφέρον">Γενικό Ενδιαφέρον</option>
+                    <option value="Πακέτο Basic (190€/μήνα)">Πακέτο Basic (190€/μήνα)</option>
+                    <option value="Πακέτο Standard (390€/μήνα)">Πακέτο Standard (390€/μήνα)</option>
+                    <option value="Πακέτο Premium (690€/μήνα)">Πακέτο Premium (690€/μήνα)</option>
+                    <option value="Στρατηγική & Συμβουλευτική">Στρατηγική &amp; Συμβουλευτική</option>
+                    <option value="Ψηφιακός Σχεδιασμός & Ταυτότητα">Ψηφιακός Σχεδιασμός &amp; Ταυτότητα</option>
+                    <option value="Ανάπτυξη & Βελτιστοποίηση">Ανάπτυξη &amp; Βελτιστοποίηση</option>
+                    <option value="Διαχείριση & Υποστήριξη">Διαχείριση &amp; Υποστήριξη</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" id="group-message">
+                <label for="message" class="form-label">Μήνυμα *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-control"
+                  placeholder="Περιγράψτε μας σύντομα πώς μπορούμε να σας βοηθήσουμε..."
+                  required
+                ></textarea>
+                <span class="error-message">Παρακαλούμε γράψτε ένα σύντομο μήνυμα (τουλάχιστον 10 χαρακτήρες).</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">
+                <span>Αποστολή Μηνύματος</span>
+                <i data-lucide="send" style="width:17px;height:17px;"></i>
+              </button>
+
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                <i data-lucide="check-circle" style="width:20px;height:20px;flex-shrink:0;margin-top:2px;"></i>
+                <div>
+                  <strong>Το μήνυμά σας καταχωρήθηκε επιτυχώς!</strong><br />
+                  Ευχαριστούμε που επικοινωνήσατε με την <strong>Aimen</strong>. Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό.
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-emblem" aria-hidden="true"></span>
+            <span>hairlab</span>
+          </a>
+          <p class="footer-desc">
+            Σύγχρονες επιχειρηματικές λύσεις, στρατηγική και σχεδιασμός υψηλής αισθητικής με έδρα το Γκύζη, Αθήνα.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Πλοήγηση</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Υπηρεσίες</a></li>
+            <li><a href="#pricing">Τιμοκατάλογος</a></li>
+            <li><a href="#about">Σχετικά με εμάς</a></li>
+            <li><a href="#contact">Επικοινωνία</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Επικοινωνία</h4>
+          <ul class="footer-links">
+            <li>Γκύζη, 114 74 Αθήνα</li>
+            <li>Τηλ: +30 210 000 0000 (Ενδεικτικό)</li>
+            <li>Email: info@aimen-example.gr</li>
+            <li>Δευ–Παρ: 09:00 – 18:00</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Κοινωνικά Δίκτυα</h4>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:1rem;">
+            Ακολουθήστε μας (ενδεικτικοί σύνδεσμοι):
+          </p>
+          <div class="social-row">
+            <a href="#contact" class="social-btn" aria-label="Instagram (Ενδεικτικό)">
+              <i data-lucide="instagram" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#contact" class="social-btn" aria-label="LinkedIn (Ενδεικτικό)">
+              <i data-lucide="linkedin" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#contact" class="social-btn" aria-label="Facebook (Ενδεικτικό)">
+              <i data-lucide="facebook" style="width:18px;height:18px;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> hairlab — Γκύζη, Αθήνα. Όλα τα δικαιώματα διατηρούνται.</span>
+        <span>Οι τιμές και οι υπηρεσίες αποτελούν ενδεικτικά παραδείγματα.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Lucide Icons
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // 2. Dynamic Copyright Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 3. Sticky Navbar Scroll Effect & Active Link Highlighting
+      const navbar = document.getElementById('navbar');
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const handleScroll = () => {
+        if (window.scrollY > 24) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        let currentId = '';
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 140;
+          if (window.scrollY >= sectionTop) {
+            currentId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentId}`) {
+            link.classList.add('active');
+          }
+        });
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 4. Mobile Hamburger Drawer
+      const menuToggle = document.getElementById('menuToggle');
+      const menuClose = document.getElementById('menuClose');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      const openMenu = () => {
+        mobileDrawer.classList.add('open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeMenu = () => {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
+
+      menuToggle.addEventListener('click', openMenu);
+      menuClose.addEventListener('click', closeMenu);
+      mobileDrawer.addEventListener('click', (e) => {
+        if (e.target === mobileDrawer) closeMenu();
+      });
+      mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+      // 5. IntersectionObserver Scroll-Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+
+      // 6. Pre-select Package / Service when clicking CTA buttons
+      const packageSelect = document.getElementById('packageSelect');
+      const packageTriggers = document.querySelectorAll('[data-select-package]');
+
+      packageTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const chosen = trigger.getAttribute('data-select-package');
+          if (packageSelect && chosen) {
+            packageSelect.value = chosen;
+          }
+        });
+      });
+
+      // 7. Contact Form Validation & Submission Feedback
+      const contactForm = document.getElementById('contactForm');
+      const fullNameInput = document.getElementById('fullName');
+      const phoneInput = document.getElementById('phone');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      const submitBtn = document.getElementById('submitBtn');
+      const formSuccess = document.getElementById('formSuccess');
+
+      const setFieldError = (input, groupId, isInvalid) => {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        if (isInvalid) {
+          group.classList.add('has-error');
+          input.classList.add('invalid');
+        } else {
+          group.classList.remove('has-error');
+          input.classList.remove('invalid');
+        }
+      };
+
+      const validateForm = () => {
+        let valid = true;
+
+        // Name validation
+        if (fullNameInput.value.trim().length < 2) {
+          setFieldError(fullNameInput, 'group-name', true);
+          valid = false;
+        } else {
+          setFieldError(fullNameInput, 'group-name', false);
+        }
+
+        // Optional phone validation (if entered, must contain at least 8 digits)
+        const phoneVal = phoneInput.value.trim();
+        if (phoneVal.length > 0 && phoneVal.replace(/\D/g, '').length < 8) {
+          setFieldError(phoneInput, 'group-phone', true);
+          valid = false;
+        } else {
+          setFieldError(phoneInput, 'group-phone', false);
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value.trim())) {
+          setFieldError(emailInput, 'group-email', true);
+          valid = false;
+        } else {
+          setFieldError(emailInput, 'group-email', false);
+        }
+
+        // Message validation
+        if (messageInput.value.trim().length < 10) {
+          setFieldError(messageInput, 'group-message', true);
+          valid = false;
+        } else {
+          setFieldError(messageInput, 'group-message', false);
+        }
+
+        return valid;
+      };
+
+      // Clear error live on input
+      [
+        [fullNameInput, 'group-name'],
+        [phoneInput, 'group-phone'],
+        [emailInput, 'group-email'],
+        [messageInput, 'group-message'],
+      ].forEach(([input, groupId]) => {
+        input.addEventListener('input', () => {
+          setFieldError(input, groupId, false);
+        });
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formSuccess.classList.remove('visible');
+
+        if (!validateForm()) return;
+
+        // Simulate smooth sending state
+        const originalHTML = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Αποστολή...</span>';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHTML;
+          if (window.lucide) window.lucide.createIcons();
+
+          contactForm.reset();
+          formSuccess.classList.add('visible');
+        }, 650);
+      });
+    });
+  </script>
+</body>
+</html>
