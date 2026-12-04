@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα & Γυναικειο</title>
-  <meta name="description" content="Το The HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό & γυναικειο κούρεμα, skin fade, περιποίηση γενειάδας, styling και παραδοσιακό ξύρισμα υψηλής αισθητικής." />
+  <title>The HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα & Γυναικείο</title>
+  <meta name="description" content="Το The HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό & γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, styling και Hair Systems." />
 
   <!-- Google Fonts with full Greek character support (Manrope & Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,7 +113,6 @@
       border-bottom: 1px solid var(--border-hairline);
     }
 
-    /* Subtle architectural hairline grid background */
     .architectural-grid {
       background-size: 64px 64px;
       background-image:
@@ -121,10 +120,9 @@
         linear-gradient(to bottom, rgba(20, 21, 24, 0.025) 1px, transparent 1px);
     }
 
-    /* Section Headers */
     .section-header {
-      max-width: 680px;
-      margin: 0 auto 3.75rem;
+      max-width: 720px;
+      margin: 0 auto 3.5rem;
       text-align: center;
     }
 
@@ -155,17 +153,6 @@
       line-height: 1.7;
     }
 
-    .indicative-note {
-      display: inline-block;
-      margin-top: 0.85rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: rgba(20, 21, 24, 0.03);
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-hairline);
-    }
-
     /* ==========================================================================
        4. BUTTONS & MICRO-INTERACTIONS
        ========================================================================== */
@@ -186,6 +173,12 @@
 
     .btn:active {
       transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
     }
 
     .btn-primary {
@@ -212,10 +205,9 @@
     }
 
     .btn-outline {
-      background-color: transparent;
+      background-color: rgba(255, 255, 255, 0.65);
       color: var(--text-primary);
       border-color: var(--border-hairline);
-      background: rgba(255, 255, 255, 0.65);
     }
 
     .btn-outline:hover {
@@ -258,7 +250,6 @@
       justify-content: space-between;
     }
 
-    /* Brand Emblem & Store Logo */
     .brand {
       display: inline-flex;
       align-items: center;
@@ -289,7 +280,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2.25rem;
+      gap: 2rem;
       list-style: none;
     }
 
@@ -330,7 +321,6 @@
       gap: 0.75rem;
     }
 
-    /* Mobile Hamburger Button */
     .menu-toggle {
       display: none;
       width: 44px;
@@ -349,7 +339,6 @@
       background: var(--bg-secondary);
     }
 
-    /* Mobile Drawer */
     .mobile-drawer {
       position: fixed;
       inset: 0;
@@ -418,7 +407,6 @@
       overflow: hidden;
     }
 
-    /* Ambient floating warm orbs */
     .hero-orb {
       position: absolute;
       border-radius: 50%;
@@ -510,7 +498,6 @@
       background: var(--accent-primary);
     }
 
-    /* Pure CSS Architectural Composition (Right Column) */
     .hero-visual {
       position: relative;
       min-height: 440px;
@@ -531,7 +518,6 @@
       overflow: hidden;
     }
 
-    /* Decorative geometric arch inside card */
     .arch-dome {
       width: 100%;
       height: 185px;
@@ -634,7 +620,6 @@
       color: var(--text-secondary);
     }
 
-    /* Floating badge on architectural card */
     .floating-pill {
       position: absolute;
       bottom: 18px;
@@ -659,7 +644,7 @@
     }
 
     /* ==========================================================================
-       7. SERVICES SECTION
+       7. SERVICES OVERVIEW SECTION
        ========================================================================== */
     .services-grid {
       display: grid;
@@ -721,12 +706,12 @@
     }
 
     .service-title {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       margin-bottom: 0.7rem;
     }
 
     .service-desc {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.65;
       margin-bottom: 1.5rem;
@@ -747,110 +732,473 @@
     }
 
     /* ==========================================================================
-       8. PRICING SECTION
+       8. FULL SERVICE MENU & PRICING CATALOG
        ========================================================================== */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
-      align-items: stretch;
-    }
-
-    .pricing-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      padding: 2.35rem 2rem;
+    .catalog-tabs {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: all 0.35s var(--transition-smooth);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.75rem;
     }
 
-    .pricing-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .pricing-card.featured {
-      border: 2px solid var(--accent-primary);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .popular-badge {
-      position: absolute;
-      top: -14px;
-      right: 1.75rem;
-      background: var(--accent-primary);
-      color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
+    .catalog-tab {
+      padding: 0.65rem 1.25rem;
       border-radius: var(--radius-pill);
-      box-shadow: 0 6px 16px -4px rgba(184, 107, 67, 0.45);
-    }
-
-    .plan-name {
-      font-size: 1.35rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .plan-tagline {
-      font-size: 0.9rem;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
       color: var(--text-secondary);
-      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
-    .plan-price {
-      display: flex;
-      align-items: baseline;
-      gap: 0.35rem;
-      padding-bottom: 1.5rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .price-amount {
-      font-family: var(--font-heading);
-      font-size: 2.65rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .catalog-tab:hover {
+      border-color: var(--accent-border);
       color: var(--text-primary);
     }
 
-    .price-period {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+    .catalog-tab.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
     }
 
-    .plan-features {
+    .catalog-categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .catalog-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .catalog-block.hidden {
+      display: none;
+    }
+
+    .catalog-block-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .catalog-block-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .staff-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+
+    .catalog-block-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.15rem;
+      line-height: 1.6;
+    }
+
+    .menu-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      margin-bottom: 2rem;
+      gap: 0.8rem;
     }
 
-    .plan-features li {
+    .menu-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .menu-item:hover {
+      border-color: var(--accent-border);
+      background: #FFFFFF;
+    }
+
+    .menu-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .menu-item-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .menu-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 0.65rem;
-      font-size: 0.93rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .duration-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
-    .plan-features li i {
-      color: var(--accent-primary);
+    .menu-item-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
       flex-shrink: 0;
-      margin-top: 3px;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .book-mini-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .book-mini-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .catalog-note-box {
+      margin-top: 1.15rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(184, 107, 67, 0.08);
+      border-left: 3px solid var(--accent-primary);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .pricing-disclaimer {
+      max-width: 780px;
+      margin: 2.25rem auto 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.35rem;
     }
 
     /* ==========================================================================
-       9. ABOUT SECTION
+       9. ONLINE BOOKING ENGINE SECTION
+       ========================================================================== */
+    .booking-wrapper {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .booking-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2.15rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-step-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .booking-service-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 0.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-group-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .service-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .service-option:hover {
+      border-color: var(--accent-border);
+    }
+
+    .service-option.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+    }
+
+    .service-option-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .service-option input[type="checkbox"] {
+      accent-color: var(--accent-primary);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .service-option-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .service-option-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .service-option-price {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .booking-alert {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .booking-alert.show {
+      display: block;
+    }
+
+    .booking-alert.warning {
+      background: #FFF6E6;
+      border: 1px solid #F0C36D;
+      color: #6B4A09;
+    }
+
+    .booking-alert.info {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .booking-alert.error {
+      background: #FDECEC;
+      border: 1px solid #E59A9A;
+      color: #8B1E1E;
+    }
+
+    .booking-alert.success {
+      background: #EAF7EE;
+      border: 1px solid #8FD1A4;
+      color: #165B2D;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: #FFFFFF;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    .slot-btn {
+      padding: 0.65rem 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background: #FFFFFF;
+    }
+
+    .slot-btn.selected {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .slot-btn:disabled {
+      opacity: 0.38;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      background: var(--bg-secondary);
+    }
+
+    .summary-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border-hairline);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-label {
+      color: var(--text-secondary);
+    }
+
+    .summary-val {
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       10. ABOUT SECTION
        ========================================================================== */
     .about-grid {
       display: grid;
@@ -952,12 +1300,12 @@
     }
 
     /* ==========================================================================
-       10. LOCATION & CONTACT SECTION
+       11. LOCATION & CONTACT SECTION
        ========================================================================== */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr;
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
       gap: 2.5rem;
       align-items: start;
@@ -972,8 +1320,8 @@
     }
 
     .info-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.35rem;
       margin-bottom: 1.85rem;
     }
@@ -1005,7 +1353,7 @@
     }
 
     .info-value {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -1015,7 +1363,6 @@
       color: var(--text-muted);
     }
 
-    /* Stylized Map Container */
     .map-wrapper {
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -1050,7 +1397,7 @@
     }
 
     /* ==========================================================================
-       11. FOOTER
+       12. FOOTER
        ========================================================================== */
     .footer {
       background: #141518;
@@ -1141,7 +1488,7 @@
     }
 
     /* ==========================================================================
-       12. SCROLL REVEAL ANIMATIONS
+       13. SCROLL REVEAL ANIMATIONS
        ========================================================================== */
     .reveal {
       opacity: 0;
@@ -1154,30 +1501,23 @@
       transform: translateY(0);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* ==========================================================================
-       13. RESPONSIVE BREAKPOINTS
+       14. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1024px) {
       .hero-grid,
       .about-grid,
-      .contact-grid {
+      .booking-wrapper {
         grid-template-columns: 1fr;
-        gap: 2.75rem;
+        gap: 2.25rem;
       }
 
       .services-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .pricing-grid {
+      .catalog-categories {
         grid-template-columns: 1fr;
-        max-width: 520px;
-        margin: 0 auto;
       }
 
       .footer-grid {
@@ -1203,8 +1543,14 @@
         padding: 4.5rem 0;
       }
 
-      .services-grid {
+      .services-grid,
+      .info-list,
+      .form-row-2 {
         grid-template-columns: 1fr;
+      }
+
+      .slots-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
 
       .about-highlights,
@@ -1244,13 +1590,14 @@
         <ul class="nav-links">
           <li><a href="#services" class="nav-link">Υπηρεσίες</a></li>
           <li><a href="#pricing" class="nav-link">Τιμοκατάλογος</a></li>
+          <li><a href="#booking" class="nav-link">Online Ραντεβού</a></li>
           <li><a href="#about" class="nav-link">Σχετικά</a></li>
           <li><a href="#contact" class="nav-link">Επικοινωνία</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="#contact" class="btn btn-primary btn-sm nav-desktop-cta">
+        <a href="#booking" class="btn btn-primary btn-sm nav-desktop-cta">
           Κλείστε Ραντεβού
         </a>
         <button class="menu-toggle" id="menuToggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
@@ -1281,17 +1628,18 @@
         <ul class="mobile-nav-list">
           <li><a href="#services" class="mobile-link">Υπηρεσίες</a></li>
           <li><a href="#pricing" class="mobile-link">Τιμοκατάλογος</a></li>
+          <li><a href="#booking" class="mobile-link">Online Ραντεβού</a></li>
           <li><a href="#about" class="mobile-link">Σχετικά</a></li>
           <li><a href="#contact" class="mobile-link">Επικοινωνία</a></li>
         </ul>
       </div>
 
       <div>
-        <a href="#contact" class="btn btn-primary mobile-link" style="width:100%;">
+        <a href="#booking" class="btn btn-primary mobile-link" style="width:100%;">
           Κλείστε Ραντεβού
         </a>
         <p style="font-size:0.8rem;color:var(--text-muted);text-align:center;margin-top:0.85rem;">
-          Γκύζη, Αθήνα • Τρί–Παρ 10:00–20:00 & Σάβ 09:30–17:00
+          Γκύζη, Αθήνα • Δευτέρα–Σάββατο 10:00–21:00
         </p>
       </div>
     </div>
@@ -1306,11 +1654,10 @@
       <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
 
       <div class="container hero-grid">
-        <!-- Left Content -->
         <div class="reveal">
           <div class="eyebrow">
             <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
-            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP & GROOMING</span>
+            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP & HAIR SALON</span>
           </div>
 
           <h1 class="hero-title">
@@ -1318,36 +1665,35 @@
           </h1>
 
           <p class="hero-desc">
-            Με έδρα το Γκύζη στην Αθήνα, το <strong>The HairLab</strong> προσφέρει εξατομικευμένο ανδρικό & γυναικειο κούρεμα, skin fade,styling και περιποίηση γενειάδας, συνδυάζοντας την κλασική τέχνη του μπαρμπέρη με τις σύγχρονες τάσεις.
+            Με έδρα το Γκύζη στην Αθήνα, το <strong>The HairLab</strong> προσφέρει εξατομικευμένο ανδρικό & γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, κερατίνη και εξειδικευμένες υπηρεσίες Hair Systems.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#contact" class="btn btn-primary">
-              <span>Κλείστε Ραντεβού</span>
-              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            <a href="#booking" class="btn btn-primary">
+              <span>Κλείστε Online Ραντεβού</span>
+              <i data-lucide="calendar-check" style="width:18px;height:18px;"></i>
             </a>
-            <a href="#services" class="btn btn-outline">
-              Δείτε τις Υπηρεσίες
+            <a href="#pricing" class="btn btn-outline">
+              Δείτε τον Τιμοκατάλογο
             </a>
           </div>
 
           <div class="hero-trust-strip">
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Κούρεμα & Skin Fade</span>
+              <span>Ανδρικό, Εφηβικό & Παιδικό</span>
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Περιποίηση Γενειάδας</span>
+              <span>Γυναικείο & Βαφές (Nour)</span>
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Αμφείας 5, Γκύζη</span>
+              <span>Hair Systems</span>
             </div>
           </div>
         </div>
 
-        <!-- Right Pure-CSS Architectural Composition -->
         <div class="hero-visual reveal">
           <div class="arch-frame">
             <div class="arch-dome">
@@ -1356,107 +1702,103 @@
                 alt="Λογότυπο The HairLab Barbershop"
                 class="arch-dome-logo"
               />
-              <span class="arch-dome-tag">The HairLab Barbershop • Αθήνα</span>
-              <div class="arch-dome-title">Σύγχρονο Ανδρικό Κούρεμα & Γυναικειο</div>
+              <span class="arch-dome-tag">The HairLab • Αθήνα</span>
+              <div class="arch-dome-title">Ανδρικό, Γυναικείο & Hair Systems</div>
             </div>
 
             <div class="arch-metrics">
               <div class="arch-metric-box">
-                <div class="arch-metric-value">Ακρίβεια</div>
-                <div class="arch-metric-label">Καθαρές γραμμές & fade</div>
+                <div class="arch-metric-value">Aiman</div>
+                <div class="arch-metric-label">Ανδρικά, Γένια & Hair Systems</div>
               </div>
               <div class="arch-metric-box">
-                <div class="arch-metric-value">Φροντίδα</div>
-                <div class="arch-metric-label">Ζεστή πετσέτα & styling</div>
+                <div class="arch-metric-value">Nour</div>
+                <div class="arch-metric-label">Γυναικεία & Βαφές (10:00–16:00)</div>
               </div>
             </div>
           </div>
 
           <div class="floating-pill">
             <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--accent-primary);"></i>
-            <span>Αμφείας 5, Αθήνα 114 76</span>
+            <span>Αμφείας 5, Γκύζη • Δευτ–Σάβ 10:00–21:00</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SERVICES SECTION
+         SERVICES OVERVIEW SECTION
          ====================================================================== -->
     <section class="section section-alt" id="services">
       <div class="container">
         <div class="section-header reveal">
           <div class="eyebrow">ΤΙ ΠΡΟΣΦΕΡΟΥΜΕ</div>
-          <h2 class="section-title">Υπηρεσίες περιποίησης για κάθε στυλ</h2>
+          <h2 class="section-title">Υπηρεσίες περιποίησης για κάθε ανάγκη</h2>
           <p class="section-subtitle">
-            Προσεγγίζουμε κάθε κούρεμα και περιποίηση με προσοχή στη λεπτομέρεια, προσαρμοσμένα στα χαρακτηριστικά του προσώπου και την υφή των μαλλιών σας.
+            Εξειδικευμένες υπηρεσίες κουρέματος, περιποίησης γενειάδας, γυναικείου styling, βαφών και εφαρμογής Hair Systems.
           </p>
         </div>
 
         <div class="services-grid">
-          <!-- Service 1 -->
           <article class="service-card reveal">
             <div>
               <div class="service-icon">
-                <i data-lucide="compass" style="width:24px;height:24px;"></i>
+                <i data-lucide="scissors" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Ανδρικό Κούρεμα & Hair Systems</h3>
+              <h3 class="service-title">Άνδρες, Έφηβοι & Παιδιά</h3>
               <p class="service-desc">
-                Κλασικό ή μοντέρνο κούρεμα με ψαλίδι και μηχανή, λούσιμο και επαγγελματικό styling ανάλογα με το στυλ και την καθημερινότητά σας.
+                Κλασικά και μοντέρνα κουρέματα, skin fade, περιποίηση γενειάδας και ολοκληρωμένα πακέτα από τον Aiman.
               </p>
             </div>
-            <a href="#contact" class="service-link">
-              <span>Κλείστε ραντεβού</span>
+            <a href="#booking" class="service-link">
+              <span>Κλείστε με τον Aiman</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
           </article>
 
-          <!-- Service 2 -->
           <article class="service-card reveal">
             <div>
               <div class="service-icon">
-                <i data-lucide="layers" style="width:24px;height:24px;"></i>
+                <i data-lucide="sparkles" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Skin Fade & Taper</h3>
+              <h3 class="service-title">Γυναικείο & Κερατίνη</h3>
               <p class="service-desc">
-                Απόλυτα ομαλά σβησίματα (low, mid, high skin fade ή taper) με καθαρές λεπτομέρειες και απόλυτη ακρίβεια στον αυχένα και τους κροτάφους.
+                Γυναικείο κούρεμα, χτένισμα, θεραπεία κερατίνης και αποτρίχωση προσώπου με κλωστή από τη Nour (10:00–16:00).
               </p>
             </div>
-            <a href="#contact" class="service-link">
-              <span>Κλείστε ραντεβού</span>
+            <a href="#booking" class="service-link">
+              <span>Κλείστε με τη Nour</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
           </article>
 
-          <!-- Service 3 -->
           <article class="service-card reveal">
             <div>
               <div class="service-icon">
-                <i data-lucide="sliders" style="width:24px;height:24px;"></i>
+                <i data-lucide="palette" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Περιποίηση Γενειάδας & Ξύρισμα</h3>
+              <h3 class="service-title">Βαφές & Ανταύγειες</h3>
               <p class="service-desc">
-                Σχηματισμός και τριμάρισμα γενειάδας, περιγράμματα με φαλτσέτα, κομπρέσα ζεστής πετσέτας και ενυδάτωση με beard oil.
+                Βαφή ρίζας, ολική βαφή και ανταύγειες / balayage με επαγγελματικά προϊόντα από τη Nour (10:00–16:00).
               </p>
             </div>
-            <a href="#contact" class="service-link">
-              <span>Κλείστε ραντεβού</span>
+            <a href="#booking" class="service-link">
+              <span>Κλείστε με τη Nour</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
           </article>
 
-          <!-- Service 4 -->
           <article class="service-card reveal">
             <div>
               <div class="service-icon">
                 <i data-lucide="shield-check" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Γυναικείο & Styling</h3>
+              <h3 class="service-title">Hair Systems</h3>
               <p class="service-desc">
-                Ladies Hair Styling.
+                Εξειδικευμένη νέα εφαρμογή και συντήρηση Hair System με φυσικό αποτέλεσμα σε φιλικό και διακριτικό περιβάλλον.
               </p>
             </div>
-            <a href="#contact" class="service-link">
+            <a href="#booking" class="service-link">
               <span>Κλείστε ραντεβού</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
@@ -1466,124 +1808,442 @@
     </section>
 
     <!-- ======================================================================
-         PRICING SECTION
+         FULL PRICING & SERVICES CATALOG
          ====================================================================== -->
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header reveal">
-          <div class="eyebrow">ΤΙΜΟΚΑΤΑΛΟΓΟΣ</div>
-          <h2 class="section-title">Υπηρεσίες & Πακέτα Περιποίησης</h2>
+          <div class="eyebrow">ΤΙΜΟΚΑΤΑΛΟΓΟΣ & ΔΙΑΡΚΕΙΑ</div>
+          <h2 class="section-title">Αναλυτικός Κατάλογος Υπηρεσιών</h2>
           <p class="section-subtitle">
-            Διαφανείς τιμές και ολοκληρωμένα πακέτα περιποίησης για την καθημερινή σας εμφάνιση.
+            Διαλέξτε κατηγορία ή πατήστε «Κράτηση» δίπλα στην υπηρεσία που επιθυμείτε για να μεταφερθεί αυτόματα στο ραντεβού σας.
           </p>
         </div>
 
-        <div class="pricing-grid">
-          <!-- Basic Package -->
-          <div class="pricing-card reveal">
+        <div class="catalog-tabs reveal" role="tablist">
+          <button class="catalog-tab active" data-filter="all">Όλες οι Κατηγορίες</button>
+          <button class="catalog-tab" data-filter="men">1. Άνδρες, Έφηβοι & Παιδιά</button>
+          <button class="catalog-tab" data-filter="women">2. Γυναίκες</button>
+          <button class="catalog-tab" data-filter="color">3. Βαφές & Ανταύγειες</button>
+          <button class="catalog-tab" data-filter="hairsystems">4. Hair Systems</button>
+        </div>
+
+        <div class="catalog-categories" id="catalogGrid">
+          <!-- Κατηγορία 1: Άνδρες, Έφηβοι & Παιδιά -->
+          <div class="catalog-block reveal" data-category="men">
             <div>
-              <h3 class="plan-name">Basic</h3>
-              <p class="plan-tagline">Γρήγορο φρεσκάρισμα & περιποίηση γενειάδας.</p>
-              <div class="plan-price">
-                <span class="price-amount">5€</span>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">1. Άνδρες, Έφηβοι & Παιδιά</h3>
+                </div>
+                <span class="staff-pill">Aiman • 10:00–21:00</span>
               </div>
 
-              <ul class="plan-features">
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Τριμάρισμα & σχήμα γενειάδας</span>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Κούρεμα Ανδρικό</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 25 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">8€</span>
+                    <button class="book-mini-btn" data-select-service="men-adult">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Καθάρισμα περιγράμματος με λεπίδα</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Κούρεμα Εφηβικό (13–17 ετών)</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 25 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">7€</span>
+                    <button class="book-mini-btn" data-select-service="men-teen">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Φρεσκάρισμα αυχένα & φαβορίτες</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Κούρεμα Παιδικό</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 25 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">6€</span>
+                    <button class="book-mini-btn" data-select-service="men-kids">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Εφαρμογή aftershave & beard oil</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Γένια Απλά / Περιποίηση</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 15 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">5€</span>
+                    <button class="book-mini-btn" data-select-service="men-beard-simple">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Γένια Σβήσιμο / Fade</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 20 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">7€</span>
+                    <button class="book-mini-btn" data-select-service="men-beard-fade">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Κούρεμα & Γένια</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">13€</span>
+                    <button class="book-mini-btn" data-select-service="men-combo">Κράτηση</button>
+                  </div>
                 </li>
               </ul>
             </div>
 
-            <a href="#contact" class="btn btn-outline" style="width:100%;">
-              Επιλογή Basic
-            </a>
+            <div class="catalog-note-box">
+              <strong>Σημείωση:</strong> Παρακαλούμε θερμά οι νεαροί πελάτες που έρχονται για κούρεμα να προσέρχονται μόνοι τους στο ραντεβού τους χωρίς να φέρνουν παρέα/φίλους μαζί τους, ώστε να διατηρούμε την ηρεμία και την άνεση του χώρου για όλους.
+            </div>
           </div>
 
-          <!-- Standard Package (Highlighted) -->
-          <div class="pricing-card featured reveal">
-            <span class="popular-badge">Προτεινόμενο</span>
+          <!-- Κατηγορία 2: Γυναίκες -->
+          <div class="catalog-block reveal" data-category="women">
             <div>
-              <h3 class="plan-name">Standard</h3>
-              <p class="plan-tagline">Η κλασική επιλογή για άψογο ανδρικό κούρεμα.</p>
-              <div class="plan-price">
-                <span class="price-amount">10€</span>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">2. Γυναίκες</h3>
+                </div>
+                <span class="staff-pill">Nour • 10:00–16:00</span>
               </div>
 
-              <ul class="plan-features">
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Ανδρικό κούρεμα (ψαλίδι, μηχανή ή skin fade)</span>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Κούρεμα Γυναικείο</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 20 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">10€</span>
+                    <button class="book-mini-btn" data-select-service="women-cut">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Συμβουλευτική στυλ ανάλογα με το πρόσωπο</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Χτένισμα / Φορμάρισμα</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 20 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">10€</span>
+                    <button class="book-mini-btn" data-select-service="women-style">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Λούσιμο & αναζωογονητικό μασάζ κεφαλής</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Πακέτο Κούρεμα & Χτένισμα</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">18€</span>
+                    <button class="book-mini-btn" data-select-service="women-combo">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Καθάρισμα αυχένα & λεπτομέρειες</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Κερατίνη Μαλλιών</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 120 λεπτά (2 ώρες)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 80€</span>
+                    <button class="book-mini-btn" data-select-service="women-keratin">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Επαγγελματικό styling φινιρίσματος</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Αποτρίχωση Προσώπου με Κλωστή (Ολόκληρο Πρόσωπο)</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 10 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">10€</span>
+                    <button class="book-mini-btn" data-select-service="women-thread-full">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Αποτρίχωση Φρυδιών με Κλωστή</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 10 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">5€</span>
+                    <button class="book-mini-btn" data-select-service="women-thread-brows">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Αποτρίχωση Άνω Χείλους με Κλωστή</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 10 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">3€</span>
+                    <button class="book-mini-btn" data-select-service="women-thread-lip">Κράτηση</button>
+                  </div>
                 </li>
               </ul>
             </div>
-
-            <a href="#contact" class="btn btn-accent" style="width:100%;">
-              Επιλογή Standard
-            </a>
           </div>
 
-          <!-- Premium Package -->
-          <div class="pricing-card reveal">
+          <!-- Κατηγορία 3: Βαφές & Ανταύγειες -->
+          <div class="catalog-block reveal" data-category="color">
             <div>
-              <h3 class="plan-name">Premium</h3>
-              <p class="plan-tagline">Η πλήρης εμπειρία barbershop από την κορυφή ως τα νύχια.</p>
-              <div class="plan-price">
-                <span class="price-amount">15€</span>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">3. Βαφές & Ανταύγειες</h3>
+                </div>
+                <span class="staff-pill">Nour • 10:00–16:00</span>
               </div>
 
-              <ul class="plan-features">
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Πλήρες ανδρικό κούρεμα & skin fade</span>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Βαφή Ρίζας</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 15€</span>
+                    <button class="book-mini-btn" data-select-service="color-root">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Περιποίηση γενειάδας ή παραδοσιακό ξύρισμα</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Βαφή Ολική</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 20€</span>
+                    <button class="book-mini-btn" data-select-service="color-full">Κράτηση</button>
+                  </div>
                 </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Θεραπεία ζεστής πετσέτας (hot towel)</span>
-                </li>
-                <li>
-                  <i data-lucide="check" style="width:18px;height:18px;"></i>
-                  <span>Λούσιμο, styling & premium προϊόντα περιποίησης</span>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Ανταύγειες / Balayage</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 40€</span>
+                    <button class="book-mini-btn" data-select-service="color-highlights">Κράτηση</button>
+                  </div>
                 </li>
               </ul>
             </div>
+          </div>
 
-            <a href="#contact" class="btn btn-outline" style="width:100%;">
-              Επιλογή Premium
-            </a>
+          <!-- Κατηγορία 4: Hair Systems -->
+          <div class="catalog-block reveal" data-category="hairsystems">
+            <div>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">4. Hair Systems / Εφαρμογή & Συντήρηση</h3>
+                </div>
+                <span class="staff-pill">Aiman • 10:00–21:00</span>
+              </div>
+
+              <p class="catalog-block-desc">
+                Εξειδικευμένη υπηρεσία Hair System με φυσικό αποτέλεσμα, άνεση και απόλυτη προσοχή στη λεπτομέρεια. Προσαρμόζουμε την εφαρμογή και τη φροντίδα στις ανάγκες σας, σε φιλικό και διακριτικό περιβάλλον.
+              </p>
+
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Νέα Εφαρμογή Hair System</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 90 λεπτά (1,5 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">Κατόπιν εκτίμησης</span>
+                    <button class="book-mini-btn" data-select-service="hs-new">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Συντήρηση Hair System</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">Κατόπιν εκτίμησης</span>
+                    <button class="book-mini-btn" data-select-service="hs-maint">Κράτηση</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pricing-disclaimer reveal">
+          <strong>Ενημέρωση τιμών:</strong> Όπου αναγράφεται «ξεκινάει από» (ή «από»), η τελική τιμή μπορεί να διαμορφωθεί ανάλογα με το μήκος ή την πυκνότητα των μαλλιών κατά την επίσκεψη.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONLINE APPOINTMENT BOOKING SECTION
+         ====================================================================== -->
+    <section class="section section-alt" id="booking">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">ONLINE ΚΡΑΤΗΣΗ ΡΑΝΤΕΒΟΥ</div>
+          <h2 class="section-title">Κλείστε το Ραντεβού σας σε 1 Λεπτό</h2>
+          <p class="section-subtitle">
+            Επιλέξτε υπηρεσίες, ημερομηνία και διαθέσιμη ώρα. Κάθε υπηρεσία δεσμεύει αυτόματα τη συγκεκριμένη διάρκειά της ώστε να εξυπηρετείστε χωρίς αναμονή.
+          </p>
+        </div>
+
+        <div class="booking-wrapper">
+          <!-- Left: Service Selection & Date/Time -->
+          <div class="booking-card reveal">
+            <h3 class="booking-step-title">
+              <span class="step-badge">1</span>
+              <span>Επιλογή Υπηρεσιών</span>
+            </h3>
+
+            <div class="booking-alert warning" id="mixedStaffAlert">
+              Οι υπηρεσίες <strong>Γυναικών / Βαφών</strong> εκτελούνται από τη <strong>Nour (10:00–16:00)</strong>, ενώ οι υπόλοιπες από τον <strong>Aiman (10:00–21:00)</strong>. Παρακαλούμε κλείστε ξεχωριστό ραντεβού ανά κατηγορία επαγγελματία.
+            </div>
+
+            <div class="booking-service-groups" id="bookingServicesContainer"></div>
+
+            <h3 class="booking-step-title">
+              <span class="step-badge">2</span>
+              <span>Ημερομηνία & Διαθέσιμη Ώρα</span>
+            </h3>
+
+            <div class="form-row-2">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="bookingDate">Ημερομηνία (Δευτέρα–Σάββατο)</label>
+                <input type="date" id="bookingDate" class="form-control" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="assignedStaffDisplay">Επαγγελματίας & Ωράριο</label>
+                <input type="text" id="assignedStaffDisplay" class="form-control" readonly value="Επιλέξτε υπηρεσία πρώτα" />
+              </div>
+            </div>
+
+            <div class="booking-alert info" id="youngClientNotice">
+              <strong>Υπενθύμιση για εφηβικό/νεανικό κούρεμα:</strong> Παρακαλούμε προσέλθετε μόνοι σας στο ραντεβού σας χωρίς παρέα/φίλους, για την ηρεμία και άνεση του χώρου.
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" id="slotsLabel">Διαθέσιμες Ώρες Έναρξης</label>
+              <div class="slots-grid" id="slotsGrid"></div>
+              <p id="slotsEmptyMsg" style="font-size:0.86rem;color:var(--text-muted);margin-top:0.5rem;">
+                Επιλέξτε τουλάχιστον μία υπηρεσία και ημερομηνία για να δείτε τις διαθέσιμες ώρες.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Summary & Customer Details -->
+          <div class="booking-card reveal">
+            <h3 class="booking-step-title">
+              <span class="step-badge">3</span>
+              <span>Σύνοψη & Στοιχεία Επικοινωνίας</span>
+            </h3>
+
+            <div class="summary-box">
+              <div class="summary-row">
+                <span class="summary-label">Επαγγελματίας</span>
+                <span class="summary-val" id="sumStaff">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Υπηρεσίες</span>
+                <span class="summary-val" id="sumServices">Καμία επιλογή</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Συνολική Διάρκεια</span>
+                <span class="summary-val" id="sumDuration">0 λεπτά</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Ημερομηνία & Ώρα</span>
+                <span class="summary-val" id="sumDateTime">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Εκτιμώμενο Κόστος</span>
+                <span class="summary-val" id="sumPrice">0€</span>
+              </div>
+            </div>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="custName">Ονοματεπώνυμο *</label>
+                <input type="text" id="custName" class="form-control" placeholder="π.χ. Γιώργος Παπαδόπουλος" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="custPhone">Τηλέφωνο Επικοινωνίας *</label>
+                <input type="tel" id="custPhone" class="form-control" placeholder="π.χ. 69XXXXXXXX" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="custNotes">Σημειώσεις (προαιρετικό)</label>
+                <textarea id="custNotes" rows="2" class="form-control" placeholder="Οποιαδήποτε λεπτομέρεια θέλετε να γνωρίζουμε..."></textarea>
+              </div>
+
+              <div class="booking-alert" id="bookingFeedback"></div>
+
+              <button type="submit" class="btn btn-accent" id="submitBookingBtn" style="width:100%;">
+                <span>Επιβεβαίωση Ραντεβού</span>
+                <i data-lucide="check-circle" style="width:18px;height:18px;"></i>
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -1592,9 +2252,8 @@
     <!-- ======================================================================
          ABOUT SECTION
          ====================================================================== -->
-    <section class="section section-alt" id="about">
+    <section class="section" id="about">
       <div class="container about-grid">
-        <!-- Left Architectural Brand Card -->
         <div class="about-visual reveal">
           <div class="eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#F3C6AD;">
             Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ
@@ -1615,15 +2274,14 @@
           </div>
         </div>
 
-        <!-- Right Narrative -->
         <div class="about-content reveal">
           <div class="eyebrow">ΣΧΕΤΙΚΑ ΜΕ ΤΟ THE HAIRLAB BARBERSHOP</div>
-          <h2 class="section-title">TheHairLab στο Γκύζη, Αθήνα</h2>
+          <h2 class="section-title">The HairLab στο Γκύζη, Αθήνα</h2>
           <p>
-            Το <strong>The HairLab Barbershop</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου ανδρική περιποίηση σε έναν καθαρό, καλαίσθητο και φιλικό χώρο όπου κάθε επίσκεψη είναι στιγμή χαλάρωσης.
+            Το <strong>The HairLab Barbershop</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου περιποίηση για άνδρες, γυναίκες και παιδιά σε έναν καθαρό, καλαίσθητο και φιλικό χώρο όπου κάθε επίσκεψη είναι στιγμή χαλάρωσης.
           </p>
           <p>
-            Με έδρα το <strong>Γκύζη</strong> (Αμφείας 5), συνδυάζουμε τις κλασικές τεχνικές κουρέματος και ξυρίσματος με τα σύγχρονα trends (skin fades, crops, textured styles). Κάθε κούρεμα προσαρμόζεται στο σχήμα του προσώπου και το προσωπικό σας στυλ.
+            Με έδρα το <strong>Γκύζη</strong> (Αμφείας 5), συνδυάζουμε τις κλασικές τεχνικές κουρέματος και ξυρίσματος με τα σύγχρονα trends (skin fades, crops, textured styles), ολοκληρωμένες γυναικείες υπηρεσίες, βαφές και εξειδικευμένη εφαρμογή Hair Systems.
           </p>
 
           <div class="about-highlights">
@@ -1641,7 +2299,7 @@
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
-              <span>Επαγγελματικά προϊόντα grooming</span>
+              <span>Επαγγελματικά προϊόντα περιποίησης</span>
             </div>
           </div>
         </div>
@@ -1651,18 +2309,17 @@
     <!-- ======================================================================
          LOCATION & CONTACT SECTION
          ====================================================================== -->
-    <section class="section" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-header reveal">
           <div class="eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ</div>
-          <h2 class="section-title">Κλείστε το επόμενο ραντεβού σας</h2>
+          <h2 class="section-title">Βρείτε μας στο Γκύζη</h2>
           <p class="section-subtitle">
-            Περάστε από το κομμωτήριό μας στο Γκύζη ή επικοινωνήστε μαζί μας. Θα χαρούμε να σας περιποιηθούμε.
+            Περάστε από το κομμωτήριό μας στο Γκύζη ή επικοινωνήστε μαζί μας τηλεφωνικά. Θα χαρούμε να σας περιποιηθούμε.
           </p>
         </div>
 
         <div class="contact-grid">
-          <!-- Contact Info & Map -->
           <div class="contact-info-card reveal">
             <div class="info-list">
               <div class="info-row">
@@ -1683,7 +2340,7 @@
                 <div>
                   <div class="info-label">Τηλέφωνο</div>
                   <div class="info-value">+30 6909600146 & 6978282405</div>
-                  <div class="info-hint">Καλέστε μας για άμεσο ραντεβού</div>
+                  <div class="info-hint">Καλέστε μας για άμεση εξυπηρέτηση</div>
                 </div>
               </div>
 
@@ -1694,7 +2351,7 @@
                 <div>
                   <div class="info-label">Ηλεκτρονικό Ταχυδρομείο</div>
                   <div class="info-value">aymanalshawishe666@gmail.com</div>
-                  <div class="info-hint">Για ερωτήσεις & ραντεβού</div>
+                  <div class="info-hint">Για ερωτήσεις & πληροφορίες</div>
                 </div>
               </div>
 
@@ -1705,12 +2362,11 @@
                 <div>
                   <div class="info-label">Ωράριο Λειτουργίας</div>
                   <div class="info-value">Δευτέρα–Σάββατο 10:00–21:00</div>
-                  <div class="info-hint">Δευτέρα–Σάββατο 10:00–21:00</div>
+                  <div class="info-hint">Nour (Γυναικεία & Βαφές): 10:00–16:00</div>
                 </div>
               </div>
             </div>
 
-            <!-- Embedded Map centered on Gyzi, Athens -->
             <div class="map-wrapper">
               <iframe
                 title="Χάρτης The HairLab — Αμφείας 5, Γκύζη, Αθήνα"
@@ -1749,7 +2405,7 @@
             <span>The HairLab</span>
           </a>
           <p class="footer-desc">
-            Ανδρικό και Γυναικειο κομμωτήριο & barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, styling και περιποίηση γενειάδας.
+            Ανδρικό και Γυναικείο κομμωτήριο & barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, βαφές, styling και Hair Systems.
           </p>
         </div>
 
@@ -1758,6 +2414,7 @@
           <ul class="footer-links">
             <li><a href="#services">Υπηρεσίες</a></li>
             <li><a href="#pricing">Τιμοκατάλογος</a></li>
+            <li><a href="#booking">Online Ραντεβού</a></li>
             <li><a href="#about">Σχετικά με εμάς</a></li>
             <li><a href="#contact">Επικοινωνία</a></li>
           </ul>
@@ -1769,7 +2426,7 @@
             <li>Αμφείας 5, Γκύζη 114 76, Αθήνα</li>
             <li>Τηλ: +30 6909600146 & 6978282405</li>
             <li>Email: aymanalshawishe666@gmail.com</li>
-            <li>Τρί–Παρ: 10:00–20:00 • Σάβ: 09:30–17:00</li>
+            <li>Δευτέρα–Σάββατο: 10:00–21:00</li>
           </ul>
         </div>
 
@@ -1801,68 +2458,90 @@
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
               </svg>
             </a>
-            <a href="#contact" class="social-btn" aria-label="Facebook (Ενδεικτικό)">
-              <i data-lucide="facebook" style="width:18px;height:18px;"></i>
-            </a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© <span id="currentYear">2026</span> The HairLab — Γκύζη, Αθήνα. All rights reserved.</span>
-        <span>Ανδρικό & Γυναικειο Κομμωτήριο • Γκύζη, Αθήνα.</span>
+        <span>Ανδρικό & Γυναικείο Κομμωτήριο • Γκύζη, Αθήνα.</span>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       VANILLA JAVASCRIPT INTERACTIVITY
+       VANILLA JAVASCRIPT: UI + SMART BOOKING ENGINE
        ======================================================================== -->
   <script>
+    // ΕΠΙΚΟΛΛΗΣΕ ΕΔΩ ΤΟ GOOGLE APPS SCRIPT WEB APP URL (π.χ. 'https://script.google.com/macros/s/XXXX/exec')
+    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbzxCpjM6cMf7Wu3SxpO4qHrOVMdy75tzKvuQVjuFdHbBmidToQFIKv0bnpVbFfJwi5O4w/exec';
+
+    const SERVICES_CATALOG = [
+      // 1. Άνδρες, Έφηβοι & Παιδιά -> Aiman (10:00 - 21:00)
+      { id: 'men-adult', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα Ανδρικό', price: 8, priceLabel: '8€', duration: 25, staff: 'Aiman', fromPrice: false },
+      { id: 'men-teen', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα Εφηβικό (13–17 ετών)', price: 7, priceLabel: '7€', duration: 25, staff: 'Aiman', fromPrice: false, youngNote: true },
+      { id: 'men-kids', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα Παιδικό', price: 6, priceLabel: '6€', duration: 25, staff: 'Aiman', fromPrice: false, youngNote: true },
+      { id: 'men-beard-simple', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Γένια Απλά / Περιποίηση', price: 5, priceLabel: '5€', duration: 15, staff: 'Aiman', fromPrice: false },
+      { id: 'men-beard-fade', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Γένια Σβήσιμο / Fade', price: 7, priceLabel: '7€', duration: 20, staff: 'Aiman', fromPrice: false },
+      { id: 'men-combo', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα & Γένια', price: 13, priceLabel: '13€', duration: 40, staff: 'Aiman', fromPrice: false },
+
+      // 2. Γυναίκες -> Nour (10:00 - 16:00)
+      { id: 'women-cut', category: '2. Γυναίκες', name: 'Κούρεμα Γυναικείο', price: 10, priceLabel: '10€', duration: 20, staff: 'Nour', fromPrice: false },
+      { id: 'women-style', category: '2. Γυναίκες', name: 'Χτένισμα / Φορμάρισμα', price: 10, priceLabel: '10€', duration: 20, staff: 'Nour', fromPrice: false },
+      { id: 'women-combo', category: '2. Γυναίκες', name: 'Πακέτο Κούρεμα & Χτένισμα', price: 18, priceLabel: '18€', duration: 40, staff: 'Nour', fromPrice: false },
+      { id: 'women-keratin', category: '2. Γυναίκες', name: 'Κερατίνη Μαλλιών', price: 80, priceLabel: 'από 80€', duration: 120, staff: 'Nour', fromPrice: true },
+      { id: 'women-thread-full', category: '2. Γυναίκες', name: 'Αποτρίχωση Προσώπου με Κλωστή (Ολόκληρο Πρόσωπο)', price: 10, priceLabel: '10€', duration: 10, staff: 'Nour', fromPrice: false },
+      { id: 'women-thread-brows', category: '2. Γυναίκες', name: 'Αποτρίχωση Φρυδιών με Κλωστή', price: 5, priceLabel: '5€', duration: 10, staff: 'Nour', fromPrice: false },
+      { id: 'women-thread-lip', category: '2. Γυναίκες', name: 'Αποτρίχωση Άνω Χείλους με Κλωστή', price: 3, priceLabel: '3€', duration: 10, staff: 'Nour', fromPrice: false },
+
+      // 3. Βαφές & Ανταύγειες -> Nour (10:00 - 16:00)
+      { id: 'color-root', category: '3. Βαφές & Ανταύγειες', name: 'Βαφή Ρίζας', price: 15, priceLabel: 'από 15€', duration: 60, staff: 'Nour', fromPrice: true },
+      { id: 'color-full', category: '3. Βαφές & Ανταύγειες', name: 'Βαφή Ολική', price: 20, priceLabel: 'από 20€', duration: 60, staff: 'Nour', fromPrice: true },
+      { id: 'color-highlights', category: '3. Βαφές & Ανταύγειες', name: 'Ανταύγειες / Balayage', price: 40, priceLabel: 'από 40€', duration: 60, staff: 'Nour', fromPrice: true },
+
+      // 4. Hair Systems -> Aiman (10:00 - 21:00)
+      { id: 'hs-new', category: '4. Hair Systems / Εφαρμογή & Συντήρηση', name: 'Νέα Εφαρμογή Hair System', price: null, priceLabel: 'Κατόπιν εκτίμησης', duration: 90, staff: 'Aiman', fromPrice: false },
+      { id: 'hs-maint', category: '4. Hair Systems / Εφαρμογή & Συντήρηση', name: 'Συντήρηση Hair System', price: null, priceLabel: 'Κατόπιν εκτίμησης', duration: 40, staff: 'Aiman', fromPrice: false }
+    ];
+
+    const STAFF_HOURS = {
+      Aiman: { startMin: 10 * 60, endMin: 21 * 60, label: 'Aiman (10:00–21:00)' },
+      Nour:  { startMin: 10 * 60, endMin: 16 * 60, label: 'Nour (10:00–16:00)' }
+    };
+
+    const SLOT_STEP_MINUTES = 15;
+
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Initialize Lucide Icons
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) window.lucide.createIcons();
 
-      // 2. Dynamic Copyright Year
       const yearEl = document.getElementById('currentYear');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // 3. Sticky Navbar Scroll Effect & Active Link Highlighting
+      // Sticky Navbar & Active Links
       const navbar = document.getElementById('navbar');
       const sections = document.querySelectorAll('section[id]');
       const navLinks = document.querySelectorAll('.nav-link');
 
       const handleScroll = () => {
-        if (window.scrollY > 24) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
+        if (window.scrollY > 24) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
 
         let currentId = '';
         sections.forEach((section) => {
-          const sectionTop = section.offsetTop - 140;
-          if (window.scrollY >= sectionTop) {
+          if (window.scrollY >= section.offsetTop - 140) {
             currentId = section.getAttribute('id');
           }
         });
 
         navLinks.forEach((link) => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${currentId}`) {
-            link.classList.add('active');
-          }
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
         });
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      // 4. Mobile Hamburger Drawer
+      // Mobile Drawer
       const menuToggle = document.getElementById('menuToggle');
       const menuClose = document.getElementById('menuClose');
       const mobileDrawer = document.getElementById('mobileDrawer');
@@ -1889,7 +2568,7 @@
       });
       mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
-      // 5. IntersectionObserver Scroll-Reveal Animations
+      // Scroll Reveal
       const revealEls = document.querySelectorAll('.reveal');
       const observer = new IntersectionObserver(
         (entries) => {
@@ -1900,10 +2579,416 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
       );
-
       revealEls.forEach((el) => observer.observe(el));
+
+      // Catalog Tabs Filter
+      const catalogTabs = document.querySelectorAll('.catalog-tab');
+      const catalogBlocks = document.querySelectorAll('.catalog-block');
+
+      catalogTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          catalogTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const filter = tab.dataset.filter;
+
+          catalogBlocks.forEach((block) => {
+            if (filter === 'all' || block.dataset.category === filter) {
+              block.classList.remove('hidden');
+            } else {
+              block.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ======================================================================
+      // BOOKING ENGINE LOGIC
+      // ======================================================================
+      const bookingServicesContainer = document.getElementById('bookingServicesContainer');
+      const bookingDateInput = document.getElementById('bookingDate');
+      const assignedStaffDisplay = document.getElementById('assignedStaffDisplay');
+      const mixedStaffAlert = document.getElementById('mixedStaffAlert');
+      const youngClientNotice = document.getElementById('youngClientNotice');
+      const slotsGrid = document.getElementById('slotsGrid');
+      const slotsEmptyMsg = document.getElementById('slotsEmptyMsg');
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingFeedback = document.getElementById('bookingFeedback');
+      const submitBookingBtn = document.getElementById('submitBookingBtn');
+
+      const sumStaff = document.getElementById('sumStaff');
+      const sumServices = document.getElementById('sumServices');
+      const sumDuration = document.getElementById('sumDuration');
+      const sumDateTime = document.getElementById('sumDateTime');
+      const sumPrice = document.getElementById('sumPrice');
+
+      let selectedServiceIds = new Set();
+      let selectedStartMin = null;
+      let existingBookings = [];
+
+      // Format minutes <-> HH:MM
+      const minToTime = (mins) => {
+        const h = String(Math.floor(mins / 60)).padStart(2, '0');
+        const m = String(mins % 60).padStart(2, '0');
+        return `${h}:${m}`;
+      };
+
+      const timeToMin = (str) => {
+        const [h, m] = String(str).split(':').map(Number);
+        return h * 60 + m;
+      };
+
+      // Render service checkboxes grouped by category
+      const categories = [...new Set(SERVICES_CATALOG.map((s) => s.category))];
+      categories.forEach((cat) => {
+        const groupDiv = document.createElement('div');
+        const label = document.createElement('div');
+        label.className = 'booking-group-label';
+        label.textContent = cat;
+        groupDiv.appendChild(label);
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'booking-check-list';
+
+        SERVICES_CATALOG.filter((s) => s.category === cat).forEach((srv) => {
+          const itemLabel = document.createElement('label');
+          itemLabel.className = 'service-option';
+          itemLabel.dataset.id = srv.id;
+
+          itemLabel.innerHTML = `
+            <div class="service-option-left">
+              <input type="checkbox" value="${srv.id}" />
+              <div>
+                <div class="service-option-title">${srv.name}</div>
+                <div class="service-option-sub">${srv.duration} λεπτά • ${srv.staff}</div>
+              </div>
+            </div>
+            <div class="service-option-price">${srv.priceLabel}</div>
+          `;
+
+          const checkbox = itemLabel.querySelector('input');
+          checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+              selectedServiceIds.add(srv.id);
+              itemLabel.classList.add('selected');
+            } else {
+              selectedServiceIds.delete(srv.id);
+              itemLabel.classList.remove('selected');
+            }
+            selectedStartMin = null;
+            updateBookingState();
+          });
+
+          listDiv.appendChild(itemLabel);
+        });
+
+        groupDiv.appendChild(listDiv);
+        bookingServicesContainer.appendChild(groupDiv);
+      });
+
+      // Quick "Κράτηση" buttons in the pricing catalog
+      document.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.selectService;
+          const targetSrv = SERVICES_CATALOG.find((s) => s.id === id);
+          if (!targetSrv) return;
+
+          // Αν έχει επιλεγεί υπηρεσία άλλου επαγγελματία, καθαρίζουμε την προηγούμενη επιλογή
+          const currentSelected = SERVICES_CATALOG.filter((s) => selectedServiceIds.has(s.id));
+          if (currentSelected.some((s) => s.staff !== targetSrv.staff)) {
+            selectedServiceIds.clear();
+          }
+
+          selectedServiceIds.add(id);
+          syncCheckboxesUI();
+          selectedStartMin = null;
+          updateBookingState();
+
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const syncCheckboxesUI = () => {
+        document.querySelectorAll('.service-option').forEach((opt) => {
+          const id = opt.dataset.id;
+          const cb = opt.querySelector('input');
+          const active = selectedServiceIds.has(id);
+          cb.checked = active;
+          opt.classList.toggle('selected', active);
+        });
+      };
+
+      // Initialize Date picker (today or next valid Mon-Sat)
+      const getNextWorkingDateStr = () => {
+        const d = new Date();
+        if (d.getDay() === 0) d.setDate(d.getDate() + 1); // Αν είναι Κυριακή, Δευτέρα
+        return d.toISOString().split('T')[0];
+      };
+
+      bookingDateInput.min = new Date().toISOString().split('T')[0];
+      bookingDateInput.value = getNextWorkingDateStr();
+
+      bookingDateInput.addEventListener('change', async () => {
+        selectedStartMin = null;
+        await fetchBookedSlots(bookingDateInput.value);
+        updateBookingState();
+      });
+
+      // Fetch booked slots from Google Sheet (or localStorage fallback)
+      const fetchBookedSlots = async (dateStr) => {
+        if (!dateStr) {
+          existingBookings = [];
+          return;
+        }
+
+        if (BOOKING_API_URL) {
+          try {
+            slotsEmptyMsg.textContent = 'Έλεγχος διαθεσιμότητας...';
+            const res = await fetch(`${BOOKING_API_URL}?date=${encodeURIComponent(dateStr)}`);
+            const json = await res.json();
+            existingBookings = json.ok ? (json.bookings || []) : [];
+          } catch (err) {
+            existingBookings = [];
+          }
+        } else {
+          const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
+          existingBookings = local.filter((b) => b.date === dateStr);
+        }
+      };
+
+      const getSelectionSummary = () => {
+        const items = SERVICES_CATALOG.filter((s) => selectedServiceIds.has(s.id));
+        const staffs = [...new Set(items.map((i) => i.staff))];
+        const totalDuration = items.reduce((acc, i) => acc + i.duration, 0);
+        const hasYoung = items.some((i) => i.youngNote);
+
+        let priceText = '0€';
+        if (items.length > 0) {
+          const pricedItems = items.filter((i) => i.price !== null);
+          const unpricedItems = items.filter((i) => i.price === null);
+          const hasFrom = items.some((i) => i.fromPrice);
+
+          if (pricedItems.length === 0) {
+            priceText = 'Κατόπιν εκτίμησης';
+          } else {
+            const sum = pricedItems.reduce((acc, i) => acc + i.price, 0);
+            priceText = `${hasFrom ? 'από ' : ''}${sum}€${unpricedItems.length ? ' + εκτίμηση' : ''}`;
+          }
+        }
+
+        return { items, staffs, totalDuration, priceText, hasYoung };
+      };
+
+      const renderTimeSlots = (staffName, totalDuration, dateStr) => {
+        slotsGrid.innerHTML = '';
+
+        if (!dateStr) {
+          slotsEmptyMsg.style.display = 'block';
+          slotsEmptyMsg.textContent = 'Παρακαλώ επιλέξτε ημερομηνία.';
+          return;
+        }
+
+        const dayOfWeek = new Date(dateStr + 'T12:00:00').getDay();
+        if (dayOfWeek === 0) {
+          slotsEmptyMsg.style.display = 'block';
+          slotsEmptyMsg.textContent = 'Το κατάστημα παραμένει κλειστό τις Κυριακές. Επιλέξτε Δευτέρα–Σάββατο.';
+          return;
+        }
+
+        const schedule = STAFF_HOURS[staffName];
+        if (!schedule || totalDuration <= 0) {
+          slotsEmptyMsg.style.display = 'block';
+          slotsEmptyMsg.textContent = 'Επιλέξτε τουλάχιστον μία υπηρεσία για να εμφανιστούν οι διαθέσιμες ώρες.';
+          return;
+        }
+
+        const now = new Date();
+        const todayStr = now.toISOString().split('T')[0];
+        const currentMinutesNow = now.getHours() * 60 + now.getMinutes();
+
+        const staffBookings = existingBookings.filter((b) => b.staff === staffName);
+        let availableCount = 0;
+
+        for (let start = schedule.startMin; start + totalDuration <= schedule.endMin; start += SLOT_STEP_MINUTES) {
+          const end = start + totalDuration;
+
+          // Αποκλεισμός περασμένων ωρών αν είναι σήμερα
+          const isPastToday = dateStr === todayStr && start <= currentMinutesNow + 15;
+
+          // Έλεγχος επικάλυψης με υπάρχοντα ραντεβού του ίδιου επαγγελματία
+          const isOverlapping = staffBookings.some((b) => {
+            const bStart = timeToMin(b.start);
+            const bEnd = timeToMin(b.end);
+            return start < bEnd && end > bStart;
+          });
+
+          const disabled = isPastToday || isOverlapping;
+          if (!disabled) availableCount++;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slot-btn';
+          btn.textContent = minToTime(start);
+          btn.disabled = disabled;
+
+          if (selectedStartMin === start && !disabled) {
+            btn.classList.add('selected');
+          }
+
+          btn.addEventListener('click', () => {
+            selectedStartMin = start;
+            renderTimeSlots(staffName, totalDuration, dateStr);
+            updateSummaryBox();
+          });
+
+          slotsGrid.appendChild(btn);
+        }
+
+        if (availableCount === 0) {
+          slotsEmptyMsg.style.display = 'block';
+          slotsEmptyMsg.textContent = `Δεν υπάρχουν διαθέσιμες ώρες διάρκειας ${totalDuration} λεπτών για ${staffName} τη συγκεκριμένη ημέρα.`;
+        } else {
+          slotsEmptyMsg.style.display = 'none';
+        }
+      };
+
+      const updateSummaryBox = () => {
+        const { items, staffs, totalDuration, priceText } = getSelectionSummary();
+        const dateStr = bookingDateInput.value;
+
+        sumStaff.textContent = staffs.length === 1 ? STAFF_HOURS[staffs[0]].label : '—';
+        sumServices.textContent = items.length ? items.map((i) => i.name).join(', ') : 'Καμία επιλογή';
+        sumDuration.textContent = `${totalDuration} λεπτά`;
+        sumPrice.textContent = priceText;
+
+        if (dateStr && selectedStartMin !== null && totalDuration > 0) {
+          const [y, m, d] = dateStr.split('-');
+          sumDateTime.textContent = `${d}/${m}/${y} • ${minToTime(selectedStartMin)}–${minToTime(selectedStartMin + totalDuration)}`;
+        } else if (dateStr) {
+          const [y, m, d] = dateStr.split('-');
+          sumDateTime.textContent = `${d}/${m}/${y} (επιλέξτε ώρα)`;
+        } else {
+          sumDateTime.textContent = '—';
+        }
+      };
+
+      const updateBookingState = () => {
+        const { items, staffs, totalDuration, hasYoung } = getSelectionSummary();
+        const dateStr = bookingDateInput.value;
+
+        youngClientNotice.classList.toggle('show', hasYoung);
+
+        if (staffs.length > 1) {
+          mixedStaffAlert.classList.add('show');
+          assignedStaffDisplay.value = 'Διαφορετικοί επαγγελματίες (Aiman & Nour)';
+          slotsGrid.innerHTML = '';
+          slotsEmptyMsg.style.display = 'block';
+          slotsEmptyMsg.textContent = 'Αφήστε επιλεγμένες μόνο υπηρεσίες ενός επαγγελματία (είτε μόνο Aiman είτε μόνο Nour).';
+          submitBookingBtn.disabled = true;
+          updateSummaryBox();
+          return;
+        }
+
+        mixedStaffAlert.classList.remove('show');
+        submitBookingBtn.disabled = false;
+
+        if (staffs.length === 1) {
+          const staffName = staffs[0];
+          assignedStaffDisplay.value = STAFF_HOURS[staffName].label;
+          renderTimeSlots(staffName, totalDuration, dateStr);
+        } else {
+          assignedStaffDisplay.value = 'Επιλέξτε υπηρεσία πρώτα';
+          slotsGrid.innerHTML = '';
+          slotsEmptyMsg.style.display = 'block';
+          slotsEmptyMsg.textContent = 'Επιλέξτε τουλάχιστον μία υπηρεσία και ημερομηνία για να δείτε τις διαθέσιμες ώρες.';
+        }
+
+        updateSummaryBox();
+      };
+
+      // Form Submission
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        bookingFeedback.className = 'booking-alert';
+
+        const { items, staffs, totalDuration, priceText } = getSelectionSummary();
+        const dateStr = bookingDateInput.value;
+        const customerName = document.getElementById('custName').value.trim();
+        const customerPhone = document.getElementById('custPhone').value.trim();
+        const notes = document.getElementById('custNotes').value.trim();
+
+        if (items.length === 0 || staffs.length !== 1) {
+          bookingFeedback.className = 'booking-alert error show';
+          bookingFeedback.textContent = 'Παρακαλώ επιλέξτε υπηρεσίες ενός επαγγελματία.';
+          return;
+        }
+
+        if (!dateStr || selectedStartMin === null) {
+          bookingFeedback.className = 'booking-alert error show';
+          bookingFeedback.textContent = 'Παρακαλώ επιλέξτε ημερομηνία και διαθέσιμη ώρα ραντεβού.';
+          return;
+        }
+
+        if (!customerName || customerPhone.length < 8) {
+          bookingFeedback.className = 'booking-alert error show';
+          bookingFeedback.textContent = 'Παρακαλώ συμπληρώστε σωστά το ονοματεπώνυμο και το τηλέφωνό σας.';
+          return;
+        }
+
+        const payload = {
+          date: dateStr,
+          start: minToTime(selectedStartMin),
+          end: minToTime(selectedStartMin + totalDuration),
+          duration: totalDuration,
+          staff: staffs[0],
+          services: items.map((i) => i.name).join(', '),
+          priceText,
+          customerName,
+          customerPhone,
+          notes
+        };
+
+        submitBookingBtn.disabled = true;
+        submitBookingBtn.querySelector('span').textContent = 'Καταχώρηση...';
+
+        try {
+          if (BOOKING_API_URL) {
+            const res = await fetch(BOOKING_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+
+            if (!result.ok) {
+              throw new Error(result.error || 'Αδυναμία καταχώρησης ραντεβού.');
+            }
+          } else {
+            // Local demo fallback μέχρι να συνδεθεί το BOOKING_API_URL
+            const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
+            local.push(payload);
+            localStorage.setItem('hairlab_demo_bookings', JSON.stringify(local));
+          }
+
+          bookingFeedback.className = 'booking-alert success show';
+          bookingFeedback.innerHTML = `<strong>Το ραντεβού σας καταχωρήθηκε!</strong><br>Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${payload.date}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>.`;
+
+          selectedStartMin = null;
+          bookingForm.reset();
+          await fetchBookedSlots(dateStr);
+          updateBookingState();
+        } catch (err) {
+          bookingFeedback.className = 'booking-alert error show';
+          bookingFeedback.textContent = err.message || 'Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά.';
+        } finally {
+          submitBookingBtn.disabled = false;
+          submitBookingBtn.querySelector('span').textContent = 'Επιβεβαίωση Ραντεβού';
+        }
+      });
+
+      // Initial load
+      fetchBookedSlots(bookingDateInput.value).then(() => updateBookingState());
     });
   </script>
 </body>
