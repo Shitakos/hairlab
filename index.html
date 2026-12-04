@@ -2829,7 +2829,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'slot-btn';
-          btn.textContent = minToTime(start);
+          btn.textContent = isOverlapping ? `${minToTime(start)} (Κλειστό)` : minToTime(start);
           btn.disabled = disabled;
 
           if (selectedStartMin === start && !disabled) {
