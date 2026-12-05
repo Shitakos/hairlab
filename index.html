@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα & Γυναικείο</title>
-  <meta name="description" content="Το The HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό & γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, styling και Hair Systems." />
+  <title>The HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα &amp; Γυναικείο</title>
+  <meta name="description" content="Το The HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό &amp; γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, styling και Hair Systems." />
+
+  <!-- Open Graph / Social Media Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="el_GR" />
+  <meta property="og:site_name" content="The HairLab Barbershop" />
+  <meta property="og:title" content="The HairLab Barbershop — Γκύζη, Αθήνα | Online Ραντεβού" />
+  <meta property="og:description" content="Ανδρικό &amp; γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, κερατίνη και Hair Systems στην οδό Αμφείας 5, Γκύζη. Κλείστε online ραντεβού!" />
+  <meta property="og:image" content="logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The HairLab Barbershop — Γκύζη, Αθήνα" />
+  <meta name="twitter:description" content="Κλείστε online ραντεβού για κούρεμα, γένια, βαφές ή Hair Systems στο The HairLab (Αμφείας 5, Γκύζη)." />
 
   <!-- Google Fonts with full Greek character support (Manrope & Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -261,18 +272,31 @@
       color: var(--text-primary);
     }
 
-    .brand-logo-img {
+    .brand-logo-wrap {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      object-fit: cover;
+      overflow: hidden;
       border: 1.5px solid var(--border-hairline);
-      background: #FFFFFF;
+      background: #141518;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       flex-shrink: 0;
       transition: transform 0.35s var(--transition-smooth), border-color 0.25s ease;
     }
 
-    .brand:hover .brand-logo-img {
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand:hover .brand-logo-wrap {
       transform: scale(1.05);
       border-color: var(--accent-primary);
     }
@@ -533,18 +557,31 @@
       overflow: hidden;
     }
 
-    .arch-dome-logo {
+    .arch-dome-logo-wrap {
       position: absolute;
       top: 1.15rem;
       left: 1.25rem;
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      object-fit: cover;
+      overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      background: #FFFFFF;
+      background: #141518;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.05rem;
       z-index: 2;
+    }
+
+    .arch-dome-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .arch-dome::before {
@@ -1089,6 +1126,36 @@
       color: #165B2D;
     }
 
+    .booking-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1px solid #8FD1A4;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #165B2D;
+    }
+
+    .copy-code-btn {
+      background: #165B2D;
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-code-btn:hover {
+      opacity: 0.9;
+    }
+
     .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1126,6 +1193,31 @@
       background: #FFFFFF;
     }
 
+    .slots-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .slots-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 0.25rem;
+      vertical-align: middle;
+    }
+
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1157,7 +1249,7 @@
       color: #FFFFFF;
     }
 
-     .slot-btn:disabled {
+    .slot-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
       background: var(--bg-secondary);
@@ -1208,6 +1300,26 @@
       font-weight: 700;
       color: var(--text-primary);
       text-align: right;
+    }
+
+    .cancel-policy-note {
+      margin-top: 1rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .cancel-policy-note a {
+      color: var(--accent-primary);
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     /* ==========================================================================
@@ -1369,6 +1481,16 @@
       font-size: 0.96rem;
       font-weight: 600;
       color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .info-value a {
+      transition: color 0.2s ease;
+    }
+
+    .info-value a:hover {
+      color: var(--accent-primary);
+      text-decoration: underline;
     }
 
     .info-hint {
@@ -1431,7 +1553,7 @@
       margin-bottom: 1rem;
     }
 
-    .footer .brand-logo-img {
+    .footer .brand-logo-wrap {
       border-color: rgba(255, 255, 255, 0.22);
     }
 
@@ -1591,11 +1713,14 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="The HairLab Barbershop Αρχική">
-        <img
-          src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
-          alt="Λογότυπο The HairLab"
-          class="brand-logo-img"
-        />
+        <span class="brand-logo-wrap">
+          <img
+            src="logo.jpg"
+            alt="Λογότυπο The HairLab"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.parentElement.textContent='HL';"
+          />
+        </span>
         <span>The HairLab</span>
       </a>
 
@@ -1626,11 +1751,14 @@
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <span class="brand">
-            <img
-              src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
-              alt="Λογότυπο The HairLab"
-              class="brand-logo-img"
-            />
+            <span class="brand-logo-wrap">
+              <img
+                src="logo.jpg"
+                alt="Λογότυπο The HairLab"
+                class="brand-logo-img"
+                onerror="this.style.display='none'; this.parentElement.textContent='HL';"
+              />
+            </span>
             <span>The HairLab</span>
           </span>
           <button class="menu-toggle" id="menuClose" aria-label="Κλείσιμο μενού" style="display:inline-flex;">
@@ -1670,7 +1798,7 @@
         <div class="reveal">
           <div class="eyebrow">
             <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
-            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP & HAIR SALON</span>
+            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP &amp; HAIR SALON</span>
           </div>
 
           <h1 class="hero-title">
@@ -1678,7 +1806,7 @@
           </h1>
 
           <p class="hero-desc">
-            Με έδρα το Γκύζη στην Αθήνα, το <strong>The HairLab</strong> προσφέρει εξατομικευμένο ανδρικό & γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, κερατίνη και εξειδικευμένες υπηρεσίες Hair Systems.
+            Με έδρα το Γκύζη στην Αθήνα, το <strong>The HairLab</strong> προσφέρει εξατομικευμένο ανδρικό &amp; γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, κερατίνη και εξειδικευμένες υπηρεσίες Hair Systems.
           </p>
 
           <div class="hero-cta-group">
@@ -1694,11 +1822,11 @@
           <div class="hero-trust-strip">
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Ανδρικό, Εφηβικό & Παιδικό</span>
+              <span>Ανδρικό, Εφηβικό &amp; Παιδικό</span>
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Γυναικείο & Βαφές (Nour)</span>
+              <span>Γυναικείο &amp; Βαφές (Nour)</span>
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
@@ -1710,23 +1838,26 @@
         <div class="hero-visual reveal">
           <div class="arch-frame">
             <div class="arch-dome">
-              <img
-                src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
-                alt="Λογότυπο The HairLab Barbershop"
-                class="arch-dome-logo"
-              />
+              <div class="arch-dome-logo-wrap">
+                <img
+                  src="logo.jpg"
+                  alt="Λογότυπο The HairLab Barbershop"
+                  class="arch-dome-logo"
+                  onerror="this.style.display='none'; this.parentElement.textContent='HL';"
+                />
+              </div>
               <span class="arch-dome-tag">The HairLab • Αθήνα</span>
-              <div class="arch-dome-title">Ανδρικό, Γυναικείο & Hair Systems</div>
+              <div class="arch-dome-title">Ανδρικό, Γυναικείο &amp; Hair Systems</div>
             </div>
 
             <div class="arch-metrics">
               <div class="arch-metric-box">
                 <div class="arch-metric-value">Aiman</div>
-                <div class="arch-metric-label">Ανδρικά, Γένια & Hair Systems</div>
+                <div class="arch-metric-label">Ανδρικά, Γένια &amp; Hair Systems</div>
               </div>
               <div class="arch-metric-box">
                 <div class="arch-metric-value">Nour</div>
-                <div class="arch-metric-label">Γυναικεία & Βαφές (10:00–16:00)</div>
+                <div class="arch-metric-label">Γυναικεία &amp; Βαφές (10:00–16:00)</div>
               </div>
             </div>
           </div>
@@ -1758,7 +1889,7 @@
               <div class="service-icon">
                 <i data-lucide="scissors" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Άνδρες, Έφηβοι & Παιδιά</h3>
+              <h3 class="service-title">Άνδρες, Έφηβοι &amp; Παιδιά</h3>
               <p class="service-desc">
                 Κλασικά και μοντέρνα κουρέματα, skin fade, περιποίηση γενειάδας και ολοκληρωμένα πακέτα από τον Aiman.
               </p>
@@ -1774,7 +1905,7 @@
               <div class="service-icon">
                 <i data-lucide="sparkles" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Γυναικείο & Κερατίνη</h3>
+              <h3 class="service-title">Γυναικείο &amp; Κερατίνη</h3>
               <p class="service-desc">
                 Γυναικείο κούρεμα, χτένισμα, θεραπεία κερατίνης και αποτρίχωση προσώπου με κλωστή από τη Nour (10:00–16:00).
               </p>
@@ -1790,7 +1921,7 @@
               <div class="service-icon">
                 <i data-lucide="palette" style="width:24px;height:24px;"></i>
               </div>
-              <h3 class="service-title">Βαφές & Ανταύγειες</h3>
+              <h3 class="service-title">Βαφές &amp; Ανταύγειες</h3>
               <p class="service-desc">
                 Βαφή ρίζας, ολική βαφή και ανταύγειες / balayage με επαγγελματικά προϊόντα από τη Nour (10:00–16:00).
               </p>
@@ -1826,7 +1957,7 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header reveal">
-          <div class="eyebrow">ΤΙΜΟΚΑΤΑΛΟΓΟΣ & ΔΙΑΡΚΕΙΑ</div>
+          <div class="eyebrow">ΤΙΜΟΚΑΤΑΛΟΓΟΣ &amp; ΔΙΑΡΚΕΙΑ</div>
           <h2 class="section-title">Αναλυτικός Κατάλογος Υπηρεσιών</h2>
           <p class="section-subtitle">
             Διαλέξτε κατηγορία ή πατήστε «Κράτηση» δίπλα στην υπηρεσία που επιθυμείτε για να μεταφερθεί αυτόματα στο ραντεβού σας.
@@ -1835,9 +1966,9 @@
 
         <div class="catalog-tabs reveal" role="tablist">
           <button class="catalog-tab active" data-filter="all">Όλες οι Κατηγορίες</button>
-          <button class="catalog-tab" data-filter="men">1. Άνδρες, Έφηβοι & Παιδιά</button>
+          <button class="catalog-tab" data-filter="men">1. Άνδρες, Έφηβοι &amp; Παιδιά</button>
           <button class="catalog-tab" data-filter="women">2. Γυναίκες</button>
-          <button class="catalog-tab" data-filter="color">3. Βαφές & Ανταύγειες</button>
+          <button class="catalog-tab" data-filter="color">3. Βαφές &amp; Ανταύγειες</button>
           <button class="catalog-tab" data-filter="hairsystems">4. Hair Systems</button>
         </div>
 
@@ -1847,7 +1978,7 @@
             <div>
               <div class="catalog-block-header">
                 <div>
-                  <h3 class="catalog-block-title">1. Άνδρες, Έφηβοι & Παιδιά</h3>
+                  <h3 class="catalog-block-title">1. Άνδρες, Έφηβοι &amp; Παιδιά</h3>
                 </div>
                 <span class="staff-pill">Aiman • 10:00–21:00</span>
               </div>
@@ -1920,7 +2051,7 @@
 
                 <li class="menu-item">
                   <div class="menu-item-info">
-                    <div class="menu-item-name">Κούρεμα & Γένια</div>
+                    <div class="menu-item-name">Κούρεμα &amp; Γένια</div>
                     <div class="menu-item-meta">
                       <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
                     </div>
@@ -1977,7 +2108,7 @@
 
                 <li class="menu-item">
                   <div class="menu-item-info">
-                    <div class="menu-item-name">Πακέτο Κούρεμα & Χτένισμα</div>
+                    <div class="menu-item-name">Πακέτο Κούρεμα &amp; Χτένισμα</div>
                     <div class="menu-item-meta">
                       <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
                     </div>
@@ -2048,7 +2179,7 @@
             <div>
               <div class="catalog-block-header">
                 <div>
-                  <h3 class="catalog-block-title">3. Βαφές & Ανταύγειες</h3>
+                  <h3 class="catalog-block-title">3. Βαφές &amp; Ανταύγειες</h3>
                 </div>
                 <span class="staff-pill">Nour • 10:00–16:00</span>
               </div>
@@ -2101,7 +2232,7 @@
             <div>
               <div class="catalog-block-header">
                 <div>
-                  <h3 class="catalog-block-title">4. Hair Systems / Εφαρμογή & Συντήρηση</h3>
+                  <h3 class="catalog-block-title">4. Hair Systems / Εφαρμογή &amp; Συντήρηση</h3>
                 </div>
                 <span class="staff-pill">Aiman • 10:00–21:00</span>
               </div>
@@ -2176,7 +2307,7 @@
 
             <h3 class="booking-step-title">
               <span class="step-badge">2</span>
-              <span>Ημερομηνία & Διαθέσιμη Ώρα</span>
+              <span>Ημερομηνία &amp; Διαθέσιμη Ώρα</span>
             </h3>
 
             <div class="form-row-2">
@@ -2186,7 +2317,7 @@
               </div>
 
               <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label" for="assignedStaffDisplay">Επαγγελματίας & Ωράριο</label>
+                <label class="form-label" for="assignedStaffDisplay">Επαγγελματίας &amp; Ωράριο</label>
                 <input type="text" id="assignedStaffDisplay" class="form-control" readonly value="Επιλέξτε υπηρεσία πρώτα" />
               </div>
             </div>
@@ -2196,7 +2327,13 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" id="slotsLabel">Διαθέσιμες Ώρες Έναρξης</label>
+              <div class="slots-header-row">
+                <label class="form-label" id="slotsLabel" style="margin-bottom:0;">Διαθέσιμες Ώρες Έναρξης</label>
+                <div class="slots-legend">
+                  <span><i class="legend-dot" style="background:var(--bg-primary);border:1px solid var(--border-hairline);"></i>Διαθέσιμη</span>
+                  <span><i class="legend-dot" style="background:#E8E6E1;border:1px solid #D5D1C8;"></i><span style="text-decoration:line-through;">Κλεισμένη</span></span>
+                </div>
+              </div>
               <div class="slots-grid" id="slotsGrid"></div>
               <p id="slotsEmptyMsg" style="font-size:0.86rem;color:var(--text-muted);margin-top:0.5rem;">
                 Επιλέξτε τουλάχιστον μία υπηρεσία και ημερομηνία για να δείτε τις διαθέσιμες ώρες.
@@ -2208,7 +2345,7 @@
           <div class="booking-card reveal">
             <h3 class="booking-step-title">
               <span class="step-badge">3</span>
-              <span>Σύνοψη & Στοιχεία Επικοινωνίας</span>
+              <span>Σύνοψη &amp; Στοιχεία Επικοινωνίας</span>
             </h3>
 
             <div class="summary-box">
@@ -2225,7 +2362,7 @@
                 <span class="summary-val" id="sumDuration">0 λεπτά</span>
               </div>
               <div class="summary-row">
-                <span class="summary-label">Ημερομηνία & Ώρα</span>
+                <span class="summary-label">Ημερομηνία &amp; Ώρα</span>
                 <span class="summary-val" id="sumDateTime">—</span>
               </div>
               <div class="summary-row">
@@ -2256,6 +2393,13 @@
                 <span>Επιβεβαίωση Ραντεβού</span>
                 <i data-lucide="check-circle" style="width:18px;height:18px;"></i>
               </button>
+
+              <div class="cancel-policy-note">
+                <i data-lucide="info" style="width:16px;height:16px;color:var(--accent-primary);flex-shrink:0;margin-top:2px;"></i>
+                <span>
+                  Για αλλαγή ή ακύρωση ραντεβού, καλέστε μας στο <a href="tel:+306909600146">690 960 0146</a> ή <a href="tel:+306978282405">697 828 2405</a> αναφέροντας τον κωδικό κράτησής σας.
+                </span>
+              </div>
             </form>
           </div>
         </div>
@@ -2281,7 +2425,7 @@
               <div class="pillar-text">Ένας φιλόξενος χώρος στο κέντρο της Αθήνας, στην οδό Αμφείας 5.</div>
             </div>
             <div class="pillar-card">
-              <div class="pillar-title">Τεχνική & Υγιεινή</div>
+              <div class="pillar-title">Τεχνική &amp; Υγιεινή</div>
               <div class="pillar-text">Αυστηρή αποστείρωση εργαλείων και σύγχρονες τεχνικές κουρέματος.</div>
             </div>
           </div>
@@ -2300,7 +2444,7 @@
           <div class="about-highlights">
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
-              <span>Εξατομικευμένο κούρεμα & στυλ</span>
+              <span>Εξατομικευμένο κούρεμα &amp; στυλ</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
@@ -2308,7 +2452,7 @@
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
-              <span>Άριστη υγιεινή & αποστείρωση</span>
+              <span>Άριστη υγιεινή &amp; αποστείρωση</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-icon"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i></span>
@@ -2341,7 +2485,9 @@
                 </div>
                 <div>
                   <div class="info-label">Διεύθυνση</div>
-                  <div class="info-value">Αμφείας 5, Αθήνα 114 76</div>
+                  <div class="info-value">
+                    <a href="https://maps.app.goo.gl/CShsACPtm2MHUu8i9" target="_blank" rel="noopener noreferrer">Αμφείας 5, Αθήνα 114 76</a>
+                  </div>
                   <div class="info-hint">Περιοχή Γκύζη — Κέντρο Αθήνας</div>
                 </div>
               </div>
@@ -2352,8 +2498,10 @@
                 </div>
                 <div>
                   <div class="info-label">Τηλέφωνο</div>
-                  <div class="info-value">+30 6909600146 & 6978282405</div>
-                  <div class="info-hint">Καλέστε μας για άμεση εξυπηρέτηση</div>
+                  <div class="info-value">
+                    <a href="tel:+306909600146">+30 690 960 0146</a> &amp; <a href="tel:+306978282405">697 828 2405</a>
+                  </div>
+                  <div class="info-hint">Πατήστε για άμεση κλήση</div>
                 </div>
               </div>
 
@@ -2363,8 +2511,10 @@
                 </div>
                 <div>
                   <div class="info-label">Ηλεκτρονικό Ταχυδρομείο</div>
-                  <div class="info-value">aymanalshawishe666@gmail.com</div>
-                  <div class="info-hint">Για ερωτήσεις & πληροφορίες</div>
+                  <div class="info-value">
+                    <a href="mailto:aymanalshawishe666@gmail.com">aymanalshawishe666@gmail.com</a>
+                  </div>
+                  <div class="info-hint">Για ερωτήσεις &amp; πληροφορίες</div>
                 </div>
               </div>
 
@@ -2375,7 +2525,7 @@
                 <div>
                   <div class="info-label">Ωράριο Λειτουργίας</div>
                   <div class="info-value">Δευτέρα–Σάββατο 10:00–21:00</div>
-                  <div class="info-hint">Nour (Γυναικεία & Βαφές): 10:00–16:00</div>
+                  <div class="info-hint">Nour (Γυναικεία &amp; Βαφές): 10:00–16:00</div>
                 </div>
               </div>
             </div>
@@ -2410,15 +2560,18 @@
       <div class="footer-grid">
         <div>
           <a href="#top" class="brand">
-            <img
-              src="https://scontent.cdninstagram.com/v/t51.82787-19/640578365_18031189847610502_8123898541748910574_n.jpg?_nc_cat=109&ig_cache_key=GD1zLiaGlL6JRQ9AAO75QXSu4r1wbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=D3T21xjmpbAQ7kNvwH3pUBG&_nc_oc=Ado7Wd3L9GsIzGXr0MbU4uI_BufUDeszKQ3qnybsUEWh4acX_mAYPnpGqGKkcRn1qe0ueLp7Psz-lfrK7KFAWp4q&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Xga1kcHE3r4ySkC2BxqOFg&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPK26qk0cCXDpY46mmxK8tZrk-OjFFmzdEE_mnG8FSsg&oe=6B1924D0"
-              alt="Λογότυπο The HairLab"
-              class="brand-logo-img"
-            />
+            <span class="brand-logo-wrap">
+              <img
+                src="logo.jpg"
+                alt="Λογότυπο The HairLab"
+                class="brand-logo-img"
+                onerror="this.style.display='none'; this.parentElement.textContent='HL';"
+              />
+            </span>
             <span>The HairLab</span>
           </a>
           <p class="footer-desc">
-            Ανδρικό και Γυναικείο κομμωτήριο & barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, βαφές, styling και Hair Systems.
+            Ανδρικό και Γυναικείο κομμωτήριο &amp; barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, βαφές, styling και Hair Systems.
           </p>
         </div>
 
@@ -2436,9 +2589,9 @@
         <div>
           <h4 class="footer-heading">Επικοινωνία</h4>
           <ul class="footer-links">
-            <li>Αμφείας 5, Γκύζη 114 76, Αθήνα</li>
-            <li>Τηλ: +30 6909600146 & 6978282405</li>
-            <li>Email: aymanalshawishe666@gmail.com</li>
+            <li><a href="https://maps.app.goo.gl/CShsACPtm2MHUu8i9" target="_blank" rel="noopener noreferrer">Αμφείας 5, Γκύζη 114 76, Αθήνα</a></li>
+            <li>Τηλ: <a href="tel:+306909600146">+30 690 960 0146</a> &amp; <a href="tel:+306978282405">697 828 2405</a></li>
+            <li>Email: <a href="mailto:aymanalshawishe666@gmail.com">aymanalshawishe666@gmail.com</a></li>
             <li>Δευτέρα–Σάββατο: 10:00–21:00</li>
           </ul>
         </div>
@@ -2477,16 +2630,16 @@
 
       <div class="footer-bottom">
         <span>© <span id="currentYear">2026</span> The HairLab — Γκύζη, Αθήνα. All rights reserved.</span>
-        <span>Ανδρικό & Γυναικείο Κομμωτήριο • Γκύζη, Αθήνα.</span>
+        <span>Ανδρικό &amp; Γυναικείο Κομμωτήριο • Γκύζη, Αθήνα.</span>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       VANILLA JAVASCRIPT: UI + SMART BOOKING ENGINE
+       VANILLA JAVASCRIPT: UI + SMART REAL-TIME BOOKING ENGINE
        ======================================================================== -->
   <script>
-    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbx8SCyqlhcm_V2gUdYc3eoJYiXmBgqYDstw4EEwUZooPtscF82bq7XPzqCwRSn2twYZmA/exec';
+    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbyU-1BqWMeu1grBaWJlfZrI22TQcZm5w_MkjNj0u2qXJ87qjNer-3y-rK03b2usZ4FSAA/exec';
 
     const SERVICES_CATALOG = [
       // 1. Άνδρες, Έφηβοι & Παιδιά -> Aiman (10:00 - 21:00)
@@ -2770,7 +2923,7 @@
             existingBookings = local.filter((b) => b.date === dateStr);
           }
         } catch (err) {
-          // Διατηρούμε τα προηγούμενα bookings σε περίπτωση προσωρινής απώλειας δικτύου
+          // Keep previous bookings on temporary network glitch
         } finally {
           isFetchingSlots = false;
         }
@@ -3028,6 +3181,8 @@
             notes
           };
 
+          let bookingId = 'HL-' + Math.floor(100000 + Math.random() * 900000);
+
           if (BOOKING_API_URL) {
             const res = await fetch(BOOKING_API_URL, {
               method: 'POST',
@@ -3044,13 +3199,13 @@
               }
               throw new Error(result.error || 'Αδυναμία καταχώρησης ραντεβού.');
             }
+            if (result.id) bookingId = result.id;
           } else {
             const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
             local.push(payload);
             localStorage.setItem('hairlab_demo_bookings', JSON.stringify(local));
           }
 
-          // Άμεση ενημέρωση στη μνήμη ώστε το κουμπί να γίνει ακαριαία γκρι διαγραμμισμένο
           existingBookings.push({
             date: payload.date,
             start: payload.start,
@@ -3059,8 +3214,29 @@
             staff: payload.staff
           });
 
+          const [yy, mm, dd] = payload.date.split('-');
+          const formattedDateGr = `${dd}/${mm}/${yy}`;
+
           bookingFeedback.className = 'booking-alert success show';
-          bookingFeedback.innerHTML = `<strong>Το ραντεβού σας καταχωρήθηκε!</strong><br>Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${payload.date}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>.`;
+          bookingFeedback.innerHTML = `
+            <strong>Το ραντεβού σας καταχωρήθηκε επιτυχώς!</strong><br>
+            Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${formattedDateGr}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>
+            <div>
+              <span class="booking-code-pill">
+                <span>Κωδικός: <strong id="bookedRefCode">${bookingId}</strong></span>
+                <button type="button" class="copy-code-btn" id="copyBookingCodeBtn">Αντιγραφή</button>
+              </span>
+            </div>
+          `;
+
+          const copyBtn = document.getElementById('copyBookingCodeBtn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              navigator.clipboard?.writeText(bookingId);
+              copyBtn.textContent = 'Αντιγράφηκε!';
+              setTimeout(() => { copyBtn.textContent = 'Αντιγραφή'; }, 2000);
+            });
+          }
 
           selectedStartMin = null;
           bookingForm.reset();
