@@ -1157,17 +1157,24 @@
       color: #FFFFFF;
     }
 
-    .slot-btn:disabled {
-      opacity: 0.5;
+     .slot-btn:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
       background: var(--bg-secondary);
+      color: var(--text-muted);
     }
 
-    .slot-btn.booked-slot {
-      background: #FDECEC;
-      border-color: #E59A9A;
-      color: #8B1E1E;
-      opacity: 0.85;
+    .slot-btn.booked-slot,
+    .slot-btn.booked-slot:disabled {
+      background: #E8E6E1;
+      border-color: #D5D1C8;
+      color: #8E929B;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(90, 95, 105, 0.65);
+      opacity: 0.72;
+      cursor: not-allowed;
+      pointer-events: none;
     }
 
     .summary-box {
@@ -2479,7 +2486,7 @@
        VANILLA JAVASCRIPT: UI + SMART BOOKING ENGINE
        ======================================================================== -->
   <script>
-    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbx_qLrdSGeB9i0gnX1lVxg54oKNlvyC1yBPV0Zr7ZlNknJGIzTex_5dpf-At5bRZZqbAw/exec';
+    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbx8SCyqlhcm_V2gUdYc3eoJYiXmBgqYDstw4EEwUZooPtscF82bq7XPzqCwRSn2twYZmA/exec';
 
     const SERVICES_CATALOG = [
       // 1. Άνδρες, Έφηβοι & Παιδιά -> Aiman (10:00 - 21:00)
@@ -2605,7 +2612,7 @@
       });
 
       // ======================================================================
-      // BOOKING ENGINE LOGIC
+      // BOOKING ENGINE LOGIC (REAL-TIME SYNC & OVERLAP PROTECTION)
       // ======================================================================
       const bookingServicesContainer = document.getElementById('bookingServicesContainer');
       const bookingDateInput = document.getElementById('bookingDate');
@@ -2627,6 +2634,7 @@
       let selectedServiceIds = new Set();
       let selectedStartMin = null;
       let existingBookings = [];
+      let isFetchingSlots = false;
 
       const minToTime = (mins) => {
         const h = String(Math.floor(mins / 60)).padStart(2, '0');
@@ -2635,8 +2643,9 @@
       };
 
       const timeToMin = (str) => {
-        const [h, m] = String(str).split(':').map(Number);
-        return h * 60 + m;
+        const parts = String(str || '').trim().split(':').map(Number);
+        if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1])) return -1;
+        return parts[0] * 60 + parts[1];
       };
 
       const categories = [...new Set(SERVICES_CATALOG.map((s) => s.category))];
@@ -2716,41 +2725,62 @@
         });
       };
 
+      const getLocalTodayStr = () => {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      };
+
       const getNextWorkingDateStr = () => {
         const d = new Date();
         if (d.getDay() === 0) d.setDate(d.getDate() + 1);
-        return d.toISOString().split('T')[0];
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
       };
 
-      bookingDateInput.min = new Date().toISOString().split('T')[0];
+      bookingDateInput.min = getLocalTodayStr();
       bookingDateInput.value = getNextWorkingDateStr();
 
-      bookingDateInput.addEventListener('change', async () => {
-        selectedStartMin = null;
-        await fetchBookedSlots(bookingDateInput.value);
-        updateBookingState();
-      });
-
-      const fetchBookedSlots = async (dateStr) => {
+      const fetchBookedSlots = async (dateStr, silent = false) => {
         if (!dateStr) {
           existingBookings = [];
           return;
         }
+        if (isFetchingSlots && silent) return;
 
-        if (BOOKING_API_URL) {
-          try {
-            slotsEmptyMsg.textContent = 'Έλεγχος διαθεσιμότητας...';
-            const res = await fetch(`${BOOKING_API_URL}?date=${encodeURIComponent(dateStr)}`);
+        isFetchingSlots = true;
+        try {
+          if (BOOKING_API_URL) {
+            if (!silent && slotsGrid.children.length === 0) {
+              slotsEmptyMsg.style.display = 'block';
+              slotsEmptyMsg.textContent = 'Έλεγχος διαθεσιμότητας...';
+            }
+            const url = `${BOOKING_API_URL}?date=${encodeURIComponent(dateStr)}&_t=${Date.now()}`;
+            const res = await fetch(url, { cache: 'no-store' });
             const json = await res.json();
-            existingBookings = json.ok ? (json.bookings || []) : [];
-          } catch (err) {
-            existingBookings = [];
+            if (json && json.ok && Array.isArray(json.bookings)) {
+              existingBookings = json.bookings;
+            }
+          } else {
+            const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
+            existingBookings = local.filter((b) => b.date === dateStr);
           }
-        } else {
-          const local = JSON.parse(localStorage.getItem('hairlab_demo_bookings') || '[]');
-          existingBookings = local.filter((b) => b.date === dateStr);
+        } catch (err) {
+          // Διατηρούμε τα προηγούμενα bookings σε περίπτωση προσωρινής απώλειας δικτύου
+        } finally {
+          isFetchingSlots = false;
         }
       };
+
+      bookingDateInput.addEventListener('change', async () => {
+        selectedStartMin = null;
+        await fetchBookedSlots(bookingDateInput.value, false);
+        updateBookingState();
+      });
 
       const getSelectionSummary = () => {
         const items = SERVICES_CATALOG.filter((s) => selectedServiceIds.has(s.id));
@@ -2799,41 +2829,64 @@
         }
 
         const now = new Date();
-        const todayStr = now.toISOString().split('T')[0];
+        const todayStr = getLocalTodayStr();
         const currentMinutesNow = now.getHours() * 60 + now.getMinutes();
 
-        const staffBookings = existingBookings.filter((b) => b.staff === staffName);
+        const staffBookings = existingBookings.filter(
+          (b) => String(b.staff || '').trim().toLowerCase() === staffName.toLowerCase()
+        );
+
         let availableCount = 0;
+        let selectedSlotGotTaken = false;
 
         for (let start = schedule.startMin; start + totalDuration <= schedule.endMin; start += SLOT_STEP_MINUTES) {
           const end = start + totalDuration;
           const isPastToday = dateStr === todayStr && start <= currentMinutesNow + 15;
+
           const isOverlapping = staffBookings.some((b) => {
             const bStart = timeToMin(b.start);
             const bEnd = timeToMin(b.end);
+            if (bStart < 0 || bEnd <= bStart) return false;
             return start < bEnd && end > bStart;
           });
 
           const disabled = isPastToday || isOverlapping;
           if (!disabled) availableCount++;
 
+          if (selectedStartMin === start && disabled) {
+            selectedStartMin = null;
+            selectedSlotGotTaken = true;
+          }
+
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'slot-btn' + (isOverlapping ? ' booked-slot' : '');
-          btn.textContent = isOverlapping ? `${minToTime(start)} (Κλειστό)` : minToTime(start);
+          btn.textContent = minToTime(start);
           btn.disabled = disabled;
+
+          if (isOverlapping) {
+            btn.title = 'Μη διαθέσιμη ώρα (ήδη κλεισμένο ραντεβού)';
+            btn.setAttribute('aria-label', `${minToTime(start)} - Μη διαθέσιμη ώρα`);
+          }
 
           if (selectedStartMin === start && !disabled) {
             btn.classList.add('selected');
           }
 
           btn.addEventListener('click', () => {
+            if (disabled) return;
             selectedStartMin = start;
             renderTimeSlots(staffName, totalDuration, dateStr);
             updateSummaryBox();
           });
 
           slotsGrid.appendChild(btn);
+        }
+
+        if (selectedSlotGotTaken) {
+          bookingFeedback.className = 'booking-alert warning show';
+          bookingFeedback.textContent = 'Η ώρα που είχατε επιλέξει μόλις δεσμεύτηκε από άλλον πελάτη. Επιλέξτε μια διαθέσιμη ώρα.';
+          updateSummaryBox();
         }
 
         if (availableCount === 0) {
@@ -2898,6 +2951,22 @@
         updateSummaryBox();
       };
 
+      // Real-time αυτόματος συγχρονισμός κάθε 10 δευτερόλεπτα
+      const syncRealtimeAvailability = async () => {
+        const dateStr = bookingDateInput.value;
+        if (!dateStr || document.hidden) return;
+        const prevSnapshot = JSON.stringify(existingBookings);
+        await fetchBookedSlots(dateStr, true);
+        if (JSON.stringify(existingBookings) !== prevSnapshot) {
+          updateBookingState();
+        }
+      };
+
+      setInterval(syncRealtimeAvailability, 10000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncRealtimeAvailability();
+      });
+
       // Form Submission
       bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -2931,10 +3000,14 @@
         submitBookingBtn.querySelector('span').textContent = 'Έλεγχος & Καταχώρηση...';
 
         try {
-          await fetchBookedSlots(dateStr);
+          await fetchBookedSlots(dateStr, true);
           const stillTaken = existingBookings
-            .filter((b) => b.staff === staffs[0])
-            .some((b) => selectedStartMin < timeToMin(b.end) && (selectedStartMin + totalDuration) > timeToMin(b.start));
+            .filter((b) => String(b.staff || '').trim().toLowerCase() === staffs[0].toLowerCase())
+            .some((b) => {
+              const bStart = timeToMin(b.start);
+              const bEnd = timeToMin(b.end);
+              return bStart >= 0 && bEnd > bStart && selectedStartMin < bEnd && (selectedStartMin + totalDuration) > bStart;
+            });
 
           if (stillTaken) {
             selectedStartMin = null;
@@ -2964,6 +3037,11 @@
             const result = await res.json();
 
             if (!result.ok) {
+              if (result.conflict) {
+                selectedStartMin = null;
+                await fetchBookedSlots(dateStr, true);
+                updateBookingState();
+              }
               throw new Error(result.error || 'Αδυναμία καταχώρησης ραντεβού.');
             }
           } else {
@@ -2972,12 +3050,22 @@
             localStorage.setItem('hairlab_demo_bookings', JSON.stringify(local));
           }
 
+          // Άμεση ενημέρωση στη μνήμη ώστε το κουμπί να γίνει ακαριαία γκρι διαγραμμισμένο
+          existingBookings.push({
+            date: payload.date,
+            start: payload.start,
+            end: payload.end,
+            duration: payload.duration,
+            staff: payload.staff
+          });
+
           bookingFeedback.className = 'booking-alert success show';
           bookingFeedback.innerHTML = `<strong>Το ραντεβού σας καταχωρήθηκε!</strong><br>Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${payload.date}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>.`;
 
           selectedStartMin = null;
           bookingForm.reset();
-          await fetchBookedSlots(dateStr);
+          updateBookingState();
+          await fetchBookedSlots(dateStr, true);
           updateBookingState();
         } catch (err) {
           bookingFeedback.className = 'booking-alert error show';
@@ -2988,7 +3076,7 @@
         }
       });
 
-      fetchBookedSlots(bookingDateInput.value).then(() => updateBookingState());
+      fetchBookedSlots(bookingDateInput.value, false).then(() => updateBookingState());
     });
   </script>
 </body>
