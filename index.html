@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The HairLab Barbershop — Γκύζη, Αθήνα | Ανδρικό Κούρεμα &amp; Γυναικείο</title>
-  <meta name="description" content="Το The HairLab Barbershop στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό &amp; γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, styling και Hair Systems." />
+  <title>The Hair Lab Κομμωτήριο — Γκύζη, Αθήνα | Ανδρικό Κούρεμα &amp; Γυναικείο</title>
+  <meta name="description" content="Το The HairLab Κομμωτήριο στο Γκύζη, Αθήνα προσφέρει σύγχρονο ανδρικό &amp; γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, styling και Hair Systems." />
 
   <!-- Open Graph / Social Media Preview Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="el_GR" />
-  <meta property="og:site_name" content="The HairLab Barbershop" />
-  <meta property="og:title" content="The HairLab Barbershop — Γκύζη, Αθήνα | Online Ραντεβού" />
+  <meta property="og:site_name" content="The Hair Lab Κομμωτήριο" />
+  <meta property="og:title" content="The Hair Lab Κομμωτήριο — Γκύζη, Αθήνα | Online Ραντεβού" />
   <meta property="og:description" content="Ανδρικό &amp; γυναικείο κούρεμα, skin fade, περιποίηση γενειάδας, βαφές, κερατίνη και Hair Systems στην οδό Αμφείας 5, Γκύζη. Κλείστε online ραντεβού!" />
   <meta property="og:image" content="logo.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The HairLab Barbershop — Γκύζη, Αθήνα" />
+  <meta name="twitter:title" content="The Hair Lab Κομμωτήριο — Γκύζη, Αθήνα" />
   <meta name="twitter:description" content="Κλείστε online ραντεβού για κούρεμα, γένια, βαφές ή Hair Systems στο The HairLab (Αμφείας 5, Γκύζη)." />
 
   <!-- Google Fonts with full Greek character support (Manrope & Plus Jakarta Sans) -->
@@ -230,6 +230,166 @@
     .btn-sm {
       padding: 0.65rem 1.25rem;
       font-size: 0.875rem;
+    }
+
+
+    /* ==========================================================================
+       GOOGLE REVIEWS
+       ========================================================================== */
+    .reviews-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin: 2rem 0 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reviews-rating {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .reviews-score {
+      font-family: var(--font-heading);
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .review-stars {
+      --pct: 0%;
+      display: inline-block;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      line-height: 1;
+      background: linear-gradient(90deg, #E0A526 var(--pct), #D9D4CA var(--pct));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .reviews-count {
+      margin-top: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .reviews-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .reviews-carousel {
+      position: relative;
+    }
+
+    .reviews-track {
+      overflow: hidden;
+      padding: 0.25rem 0 1rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
+
+    .reviews-marquee {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      animation: reviews-scroll 50s linear infinite;
+    }
+
+    .reviews-track:hover .reviews-marquee,
+    .reviews-track:active .reviews-marquee,
+    .reviews-track:focus-within .reviews-marquee {
+      animation-play-state: paused;
+    }
+
+    @keyframes reviews-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(-50% - 0.5rem)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reviews-track {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .reviews-marquee { animation: none; }
+    }
+
+    .review-card {
+      flex: 0 0 auto;
+      width: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      padding: 1.35rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .review-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a.review-author:hover { color: var(--accent-primary); }
+
+    .review-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 768px) {
+      .reviews-top { padding: 1.1rem; }
+      .reviews-top .btn { width: 100%; justify-content: center; }
+      .review-card { width: 280px; }
+      .reviews-marquee { animation-duration: 40s; }
     }
 
     /* ==========================================================================
@@ -1712,7 +1872,7 @@
        ======================================================================== -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="The HairLab Barbershop Αρχική">
+      <a href="#top" class="brand" aria-label="The HairLab Κομμωτήριο Αρχική">
         <span class="brand-logo-wrap">
           <img
             src="logo.jpg"
@@ -1730,6 +1890,7 @@
           <li><a href="#pricing" class="nav-link">Τιμοκατάλογος</a></li>
           <li><a href="#booking" class="nav-link">Online Ραντεβού</a></li>
           <li><a href="#about" class="nav-link">Σχετικά</a></li>
+          <li><a href="#reviews" class="nav-link">Κριτικές</a></li>
           <li><a href="#contact" class="nav-link">Επικοινωνία</a></li>
         </ul>
       </nav>
@@ -1771,6 +1932,7 @@
           <li><a href="#pricing" class="mobile-link">Τιμοκατάλογος</a></li>
           <li><a href="#booking" class="mobile-link">Online Ραντεβού</a></li>
           <li><a href="#about" class="mobile-link">Σχετικά</a></li>
+          <li><a href="#reviews" class="mobile-link">Κριτικές</a></li>
           <li><a href="#contact" class="mobile-link">Επικοινωνία</a></li>
         </ul>
       </div>
@@ -1798,7 +1960,7 @@
         <div class="reveal">
           <div class="eyebrow">
             <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
-            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • BARBERSHOP &amp; HAIR SALON</span>
+            <span>ΓΚΥΖΗ, ΑΘΗΝΑ • ΚΟΜΜΩΤΗΡΙΟ</span>
           </div>
 
           <h1 class="hero-title">
@@ -1826,7 +1988,7 @@
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
-              <span>Γυναικείο &amp; Βαφές (Nour)</span>
+              <span>Γυναικείο &amp; Βαφές</span>
             </div>
             <div class="trust-item">
               <span class="trust-dot"></span>
@@ -1841,7 +2003,7 @@
               <div class="arch-dome-logo-wrap">
                 <img
                   src="logo.jpg"
-                  alt="Λογότυπο The HairLab Barbershop"
+                  alt="Λογότυπο The HairLab Κομμωτήριο"
                   class="arch-dome-logo"
                   onerror="this.style.display='none'; this.parentElement.textContent='HL';"
                 />
@@ -1852,12 +2014,12 @@
 
             <div class="arch-metrics">
               <div class="arch-metric-box">
-                <div class="arch-metric-value">Ayman</div>
+                <div class="arch-metric-value">Aiman</div>
                 <div class="arch-metric-label">Ανδρικά, Γένια &amp; Hair Systems</div>
               </div>
               <div class="arch-metric-box">
                 <div class="arch-metric-value">Nour</div>
-                <div class="arch-metric-label">Γυναικεία &amp; Βαφές (10:00–21:00)</div>
+                <div class="arch-metric-label">Γυναικείες Υπηρεσίες (10:00–21:00)</div>
               </div>
             </div>
           </div>
@@ -1891,11 +2053,11 @@
               </div>
               <h3 class="service-title">Άνδρες, Έφηβοι &amp; Παιδιά</h3>
               <p class="service-desc">
-                Κλασικά και μοντέρνα κουρέματα, skin fade, περιποίηση γενειάδας και ολοκληρωμένα πακέτα από τον Ayman.
+                Κλασικά και μοντέρνα κουρέματα, skin fade, περιποίηση γενειάδας και ολοκληρωμένα πακέτα από τον Aiman.
               </p>
             </div>
             <a href="#booking" class="service-link">
-              <span>Κλείστε με τον Ayman</span>
+              <span>Κλείστε με τον Aiman</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
           </article>
@@ -1923,11 +2085,11 @@
               </div>
               <h3 class="service-title">Βαφές &amp; Ανταύγειες</h3>
               <p class="service-desc">
-                Βαφή ρίζας, ολική βαφή και ανταύγειες / balayage με επαγγελματικά προϊόντα από τη Nour (10:00–21:00).
+                Βαφή ρίζας, ολική βαφή και ανταύγειες / balayage με επαγγελματικά προϊόντα (10:00–21:00).
               </p>
             </div>
             <a href="#booking" class="service-link">
-              <span>Κλείστε με τη Nour</span>
+              <span>Κλείστε ραντεβού</span>
               <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
             </a>
           </article>
@@ -1970,6 +2132,7 @@
           <button class="catalog-tab" data-filter="women">2. Γυναίκες</button>
           <button class="catalog-tab" data-filter="color">3. Βαφές &amp; Ανταύγειες</button>
           <button class="catalog-tab" data-filter="hairsystems">4. Hair Systems</button>
+          <button class="catalog-tab" data-filter="keratin">5. Κερατίνη &amp; Αποτρίχωση</button>
         </div>
 
         <div class="catalog-categories" id="catalogGrid">
@@ -1980,7 +2143,7 @@
                 <div>
                   <h3 class="catalog-block-title">1. Άνδρες, Έφηβοι &amp; Παιδιά</h3>
                 </div>
-                <span class="staff-pill">Ayman • 10:00–21:00</span>
+                <span class="staff-pill">Aiman • 10:00–21:00</span>
               </div>
 
               <ul class="menu-list">
@@ -2025,9 +2188,22 @@
 
                 <li class="menu-item">
                   <div class="menu-item-info">
+                    <div class="menu-item-name">Κούρεμα &amp; Γένια</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">13€</span>
+                    <button class="book-mini-btn" data-select-service="men-combo">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
                     <div class="menu-item-name">Γένια Απλά / Περιποίηση</div>
                     <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 15 λεπτά</span>
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 10 λεπτά</span>
                     </div>
                   </div>
                   <div class="menu-item-right">
@@ -2040,25 +2216,12 @@
                   <div class="menu-item-info">
                     <div class="menu-item-name">Γένια Σβήσιμο / Fade</div>
                     <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 20 λεπτά</span>
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 15 λεπτά</span>
                     </div>
                   </div>
                   <div class="menu-item-right">
                     <span class="menu-item-price">7€</span>
                     <button class="book-mini-btn" data-select-service="men-beard-fade">Κράτηση</button>
-                  </div>
-                </li>
-
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <div class="menu-item-name">Κούρεμα &amp; Γένια</div>
-                    <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
-                    </div>
-                  </div>
-                  <div class="menu-item-right">
-                    <span class="menu-item-price">13€</span>
-                    <button class="book-mini-btn" data-select-service="men-combo">Κράτηση</button>
                   </div>
                 </li>
               </ul>
@@ -2118,7 +2281,118 @@
                     <button class="book-mini-btn" data-select-service="women-combo">Κράτηση</button>
                   </div>
                 </li>
+              </ul>
+            </div>
+          </div>
 
+          <!-- Κατηγορία 3: Βαφές & Ανταύγειες -->
+          <div class="catalog-block reveal" data-category="color">
+            <div>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">3. Βαφές &amp; Ανταύγειες</h3>
+                </div>
+                <span class="staff-pill">10:00–21:00</span>
+              </div>
+
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Βαφή Ρίζας</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 15€</span>
+                    <button class="book-mini-btn" data-select-service="color-root">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Βαφή Ολική</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 20€</span>
+                    <button class="book-mini-btn" data-select-service="color-full">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Ανταύγειες / Balayage</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">από 30€</span>
+                    <button class="book-mini-btn" data-select-service="color-highlights">Κράτηση</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Κατηγορία 4: Hair Systems -->
+          <div class="catalog-block reveal" data-category="hairsystems">
+            <div>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">4. Hair Systems / Εφαρμογή &amp; Συντήρηση</h3>
+                </div>
+                <span class="staff-pill">Aiman • 10:00–21:00</span>
+              </div>
+
+              <p class="catalog-block-desc">
+                Εξειδικευμένη υπηρεσία Hair System με φυσικό αποτέλεσμα, άνεση και απόλυτη προσοχή στη λεπτομέρεια. Προσαρμόζουμε την εφαρμογή και τη φροντίδα στις ανάγκες σας, σε φιλικό και διακριτικό περιβάλλον.
+              </p>
+
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Νέα Εφαρμογή Hair System</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 90 λεπτά (1,5 ώρα)</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">Κατόπιν εκτίμησης</span>
+                    <button class="book-mini-btn" data-select-service="hs-new">Κράτηση</button>
+                  </div>
+                </li>
+
+                <li class="menu-item">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">Συντήρηση Hair System</div>
+                    <div class="menu-item-meta">
+                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-right">
+                    <span class="menu-item-price">Κατόπιν εκτίμησης</span>
+                    <button class="book-mini-btn" data-select-service="hs-maint">Κράτηση</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Κατηγορία 5: Κερατίνη & Αποτρίχωση -->
+          <div class="catalog-block reveal" data-category="keratin">
+            <div>
+              <div class="catalog-block-header">
+                <div>
+                  <h3 class="catalog-block-title">5. Κερατίνη &amp; Αποτρίχωση</h3>
+                </div>
+                <span class="staff-pill">Nour • 10:00–21:00</span>
+              </div>
+
+              <ul class="menu-list">
                 <li class="menu-item">
                   <div class="menu-item-info">
                     <div class="menu-item-name">Κερατίνη Μαλλιών</div>
@@ -2173,103 +2447,6 @@
               </ul>
             </div>
           </div>
-
-          <!-- Κατηγορία 3: Βαφές & Ανταύγειες -->
-          <div class="catalog-block reveal" data-category="color">
-            <div>
-              <div class="catalog-block-header">
-                <div>
-                  <h3 class="catalog-block-title">3. Βαφές &amp; Ανταύγειες</h3>
-                </div>
-                <span class="staff-pill">Nour • 10:00–21:00</span>
-              </div>
-
-              <ul class="menu-list">
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <div class="menu-item-name">Βαφή Ρίζας</div>
-                    <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
-                    </div>
-                  </div>
-                  <div class="menu-item-right">
-                    <span class="menu-item-price">από 15€</span>
-                    <button class="book-mini-btn" data-select-service="color-root">Κράτηση</button>
-                  </div>
-                </li>
-
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <div class="menu-item-name">Βαφή Ολική</div>
-                    <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
-                    </div>
-                  </div>
-                  <div class="menu-item-right">
-                    <span class="menu-item-price">από 20€</span>
-                    <button class="book-mini-btn" data-select-service="color-full">Κράτηση</button>
-                  </div>
-                </li>
-
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <div class="menu-item-name">Ανταύγειες / Balayage</div>
-                    <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 60 λεπτά (1 ώρα)</span>
-                    </div>
-                  </div>
-                  <div class="menu-item-right">
-                    <span class="menu-item-price">από 30€</span>
-                    <button class="book-mini-btn" data-select-service="color-highlights">Κράτηση</button>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Κατηγορία 4: Hair Systems -->
-          <div class="catalog-block reveal" data-category="hairsystems">
-            <div>
-              <div class="catalog-block-header">
-                <div>
-                  <h3 class="catalog-block-title">4. Hair Systems / Εφαρμογή &amp; Συντήρηση</h3>
-                </div>
-                <span class="staff-pill">Ayman • 10:00–21:00</span>
-              </div>
-
-              <p class="catalog-block-desc">
-                Εξειδικευμένη υπηρεσία Hair System με φυσικό αποτέλεσμα, άνεση και απόλυτη προσοχή στη λεπτομέρεια. Προσαρμόζουμε την εφαρμογή και τη φροντίδα στις ανάγκες σας, σε φιλικό και διακριτικό περιβάλλον.
-              </p>
-
-              <ul class="menu-list">
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <div class="menu-item-name">Νέα Εφαρμογή Hair System</div>
-                    <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 90 λεπτά (1,5 ώρα)</span>
-                    </div>
-                  </div>
-                  <div class="menu-item-right">
-                    <span class="menu-item-price">Κατόπιν εκτίμησης</span>
-                    <button class="book-mini-btn" data-select-service="hs-new">Κράτηση</button>
-                  </div>
-                </li>
-
-                <li class="menu-item">
-                  <div class="menu-item-info">
-                    <div class="menu-item-name">Συντήρηση Hair System</div>
-                    <div class="menu-item-meta">
-                      <span class="duration-tag"><i data-lucide="clock" style="width:13px;height:13px;"></i> 40 λεπτά</span>
-                    </div>
-                  </div>
-                  <div class="menu-item-right">
-                    <span class="menu-item-price">Κατόπιν εκτίμησης</span>
-                    <button class="book-mini-btn" data-select-service="hs-maint">Κράτηση</button>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
         </div>
 
         <div class="pricing-disclaimer reveal">
@@ -2300,7 +2477,7 @@
             </h3>
 
             <div class="booking-alert warning" id="mixedStaffAlert">
-              Οι υπηρεσίες <strong>Γυναικών / Βαφών</strong> εκτελούνται από τη <strong>Nour (10:00–21:00)</strong>, ενώ οι υπόλοιπες από τον <strong>Ayman (10:00–21:00)</strong>. Παρακαλούμε κλείστε ξεχωριστό ραντεβού ανά κατηγορία επαγγελματία.
+              Οι υπηρεσίες <strong>Γυναικών / Βαφών / Κερατίνης / Αποτρίχωσης</strong> εκτελούνται από διαφορετικό επαγγελματία σε σχέση με τις <strong>Ανδρικές υπηρεσίες &amp; τα Hair Systems</strong>. Παρακαλούμε κλείστε ξεχωριστό ραντεβού για κάθε ομάδα υπηρεσιών.
             </div>
 
             <div class="booking-service-groups" id="bookingServicesContainer"></div>
@@ -2331,7 +2508,6 @@
                 <label class="form-label" id="slotsLabel" style="margin-bottom:0;">Διαθέσιμες Ώρες Έναρξης</label>
                 <div class="slots-legend">
                   <span><i class="legend-dot" style="background:var(--bg-primary);border:1px solid var(--border-hairline);"></i>Διαθέσιμη</span>
-                  <span><i class="legend-dot" style="background:#E8E6E1;border:1px solid #D5D1C8;"></i><span style="text-decoration:line-through;">Κλεισμένη</span></span>
                 </div>
               </div>
               <div class="slots-grid" id="slotsGrid"></div>
@@ -2432,10 +2608,10 @@
         </div>
 
         <div class="about-content reveal">
-          <div class="eyebrow">ΣΧΕΤΙΚΑ ΜΕ ΤΟ THE HAIRLAB BARBERSHOP</div>
-          <h2 class="section-title">The HairLab στο Γκύζη, Αθήνα</h2>
+          <div class="eyebrow">ΣΧΕΤΙΚΑ ΜΕ ΤΟ THE HAIR LAB ΚΟΜΜΩΤΗΡΙΟ</div>
+          <h2 class="section-title">The Hair Lab στο Γκύζη, Αθήνα</h2>
           <p>
-            Το <strong>The HairLab Barbershop</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου περιποίηση για άνδρες, γυναίκες και παιδιά σε έναν καθαρό, καλαίσθητο και φιλικό χώρο όπου κάθε επίσκεψη είναι στιγμή χαλάρωσης.
+            Το <strong>The HairLab Κομμωτήριο</strong> δημιουργήθηκε με στόχο να προσφέρει υψηλού επιπέδου περιποίηση για άνδρες, γυναίκες και παιδιά σε έναν καθαρό, καλαίσθητο και φιλικό χώρο όπου κάθε επίσκεψη είναι στιγμή χαλάρωσης.
           </p>
           <p>
             Με έδρα το <strong>Γκύζη</strong> (Αμφείας 5), συνδυάζουμε τις κλασικές τεχνικές κουρέματος και ξυρίσματος με τα σύγχρονα trends (skin fades, crops, textured styles), ολοκληρωμένες γυναικείες υπηρεσίες, βαφές και εξειδικευμένη εφαρμογή Hair Systems.
@@ -2461,6 +2637,40 @@
           </div>
         </div>
       </div>
+    </section>
+
+        <!-- ======================================================================
+         GOOGLE REVIEWS (στατικές κριτικές που κινούνται αυτόματα προς τα αριστερά)
+         ====================================================================== -->
+    <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">ΑΞΙΟΛΟΓΗΣΕΙΣ ΠΕΛΑΤΩΝ</div>
+          <h2 class="section-title" id="reviewsTitle">Τι λένε οι πελάτες μας</h2>
+          <p class="section-subtitle">
+            Πραγματικές κριτικές από το Google Maps για το The Hair Lab στο Γκύζη.
+          </p>
+        </div>
+
+        <div class="reviews-top reveal" id="reviewsTop">
+          <div class="reviews-rating" id="reviewsRating" hidden>
+            <div class="reviews-score" id="reviewsScore">–</div>
+            <div>
+              <span class="review-stars" id="reviewsStars" role="img" aria-label=""></span>
+              <div class="reviews-count" id="reviewsCount"></div>
+              <div class="reviews-source">Πηγή: Google</div>
+            </div>
+          </div>
+          <a class="btn btn-outline btn-sm" id="reviewsAllLink" href="https://maps.app.goo.gl/CShsACPtm2MHUu8i9" target="_blank" rel="noopener noreferrer">
+            <span>Δείτε όλες τις κριτικές στο Google</span>
+            <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+          </a>
+        </div>
+
+        <div class="reviews-carousel" id="reviewsCarousel" hidden>
+          <div class="reviews-track" id="reviewsTrack" role="list" tabindex="0" aria-label="Κριτικές πελατών από το Google"></div>
+        </div>
+              </div>
     </section>
 
     <!-- ======================================================================
@@ -2525,14 +2735,14 @@
                 <div>
                   <div class="info-label">Ωράριο Λειτουργίας</div>
                   <div class="info-value">Δευτέρα–Σάββατο 10:00–21:00</div>
-                  <div class="info-hint">Nour (Γυναικεία &amp; Βαφές): 10:00–21:00</div>
+                  <div class="info-hint">Γυναικεία &amp; Βαφές: 10:00–21:00</div>
                 </div>
               </div>
             </div>
 
             <div class="map-wrapper">
               <iframe
-                title="Χάρτης The HairLab — Αμφείας 5, Γκύζη, Αθήνα"
+                title="Χάρτης The Hair Lab — Αμφείας 5, Γκύζη, Αθήνα"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps?q=%CE%91%CE%BC%CF%86%CE%B5%CE%AF%CE%B1%CF%82+5,+%CE%91%CE%B8%CE%AE%CE%BD%CE%B1+114+76&hl=el&z=16&output=embed">
@@ -2571,7 +2781,7 @@
             <span>The HairLab</span>
           </a>
           <p class="footer-desc">
-            Ανδρικό και Γυναικείο κομμωτήριο &amp; barbershop υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, βαφές, styling και Hair Systems.
+            Ανδρικό και Γυναικείο κομμωτήριο υψηλής αισθητικής στο Γκύζη, Αθήνα. Κούρεμα, skin fade, βαφές, styling και Hair Systems.
           </p>
         </div>
 
@@ -2639,42 +2849,138 @@
        VANILLA JAVASCRIPT: UI + SMART REAL-TIME BOOKING ENGINE
        ======================================================================== -->
   <script>
+    // ---- Google Reviews (στατικές, αντιγραμμένες από το Google Maps) ----
+    const GOOGLE_LISTING_URL = 'https://maps.app.goo.gl/CShsACPtm2MHUu8i9';
+
+    // Οι κριτικές είναι αντιγραμμένες ακριβώς όπως γράφτηκαν στο Google Maps.
+    // Για ενημέρωση: αλλάξτε rating/count όπως τα δείχνει το Google και προσθέστε/αφαιρέστε κριτικές.
+    const STATIC_GOOGLE_REVIEWS = {
+      rating: 5.0,
+      count: 67,
+      reviews: [
+        { author: 'Kostas Dompazas', rating: 5, text: 'Πολύ καλό κούρεμα πολύ ωραίο μέρος και με φανταστικό κουρέα.Επίσης πολύ φτηνό για τη δουλειά που κάνει.Το κούρεμα έκανε 6€ και είχαμε μόνο 4€ και μας είπε ότι δεν πειράζει :) Ήρθαμε την επόμενη μέρα να δώσουμε τα άλλα 2 και μας είπε να τα κρατήσουμε .Φανταστική δουλειά ΜΠΡΑΒΟ σας τον συστήνω ΑΝΕΠΙΦΥΛΑΚΤΑ!!!' },
+        { author: 'Flavio', rating: 5, text: 'Πολύ καλό κούρεμα και πολύ καλός ο κουρέας αξίζει να το δοκιμάσετε' },
+        { author: 'Axilleas Tsinipizoglou', rating: 5, text: 'Πολύ καλό κούρεμα, αξίζει με το παραπάνω το παιδί είναι επαγγελματίας και φαίνεται άλλωστε, προσέχει μέχρι και την παραμικρή λεπτομέρεια και είναι πολύ ταπεινός.Μακάρι να πάρει την διασημότητα που αξίζει🙏' },
+        { author: 'Dimitris Chaldeakis', rating: 5, text: 'Παρά πολύ καλή εξυπηρέτηση, πολύ καλό κούρεμα και φθηνό σε σχέση με άλλα κουρεία' },
+        { author: 'Sam Sasa', rating: 5, text: 'Καταπληκτική εμπειρία και κορυφαία ποιότητα! Ο ιδιοκτήτης είναι αληθινός καλλιτέχνης, καταλαβαίνει ακριβώς τι χρειάζεσαι και σου δίνει τεράστια αυτοπεποίθηση. Πολύ καθαρός χώρος και άψογη εξυπηρέτηση. Μπράβο!' }
+      ]
+    };
+
     const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbyU-1BqWMeu1grBaWJlfZrI22TQcZm5w_MkjNj0u2qXJ87qjNer-3y-rK03b2usZ4FSAA/exec';
 
+    const CAT_MEN = '1. Άνδρες, Έφηβοι & Παιδιά';
+    const CAT_WOMEN = '2. Γυναίκες';
+    const CAT_COLOR = '3. Βαφές & Ανταύγειες';
+    const CAT_HS = '4. Hair Systems / Εφαρμογή & Συντήρηση';
+    const CAT_KERATIN = '5. Κερατίνη & Αποτρίχωση';
+
+    // Η σειρά εδώ καθορίζει και τη σειρά εμφάνισης στη φόρμα κράτησης.
+    // hideStaff: true => το όνομα του επαγγελματία ΔΕΝ εμφανίζεται στον πελάτη
+    // (το staff διατηρείται εσωτερικά για τον έλεγχο επικαλύψεων & το backend).
     const SERVICES_CATALOG = [
-      // 1. Άνδρες, Έφηβοι & Παιδιά -> Ayman (10:00 - 21:00)
-      { id: 'men-adult', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα Ανδρικό', price: 8, priceLabel: '8€', duration: 25, staff: 'Ayman', fromPrice: false },
-      { id: 'men-teen', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα Εφηβικό (13–17 ετών)', price: 7, priceLabel: '7€', duration: 20, staff: 'Ayman', fromPrice: false, youngNote: true },
-      { id: 'men-kids', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα Παιδικό', price: 6, priceLabel: '6€', duration: 25, staff: 'Ayman', fromPrice: false, youngNote: true },
-      { id: 'men-beard-simple', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Γένια Απλά / Περιποίηση', price: 5, priceLabel: '5€', duration: 15, staff: 'Ayman', fromPrice: false },
-      { id: 'men-beard-fade', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Γένια Σβήσιμο / Fade', price: 7, priceLabel: '7€', duration: 20, staff: 'Ayman', fromPrice: false },
-      { id: 'men-combo', category: '1. Άνδρες, Έφηβοι & Παιδιά', name: 'Κούρεμα & Γένια', price: 13, priceLabel: '13€', duration: 40, staff: 'Ayman', fromPrice: false },
+      // 1. Άνδρες, Έφηβοι & Παιδιά -> Aiman
+      { id: 'men-adult', category: CAT_MEN, name: 'Κούρεμα Ανδρικό', price: 8, priceLabel: '8€', duration: 25, staff: 'Aiman', fromPrice: false },
+      { id: 'men-teen', category: CAT_MEN, name: 'Κούρεμα Εφηβικό (13–17 ετών)', price: 7, priceLabel: '7€', duration: 20, staff: 'Aiman', fromPrice: false, youngNote: true },
+      { id: 'men-kids', category: CAT_MEN, name: 'Κούρεμα Παιδικό', price: 6, priceLabel: '6€', duration: 25, staff: 'Aiman', fromPrice: false, youngNote: true },
+      { id: 'men-combo', category: CAT_MEN, name: 'Κούρεμα & Γένια', price: 13, priceLabel: '13€', duration: 40, staff: 'Aiman', fromPrice: false },
+      { id: 'men-beard-simple', category: CAT_MEN, name: 'Γένια Απλά / Περιποίηση', price: 5, priceLabel: '5€', duration: 10, staff: 'Aiman', fromPrice: false },
+      { id: 'men-beard-fade', category: CAT_MEN, name: 'Γένια Σβήσιμο / Fade', price: 7, priceLabel: '7€', duration: 15, staff: 'Aiman', fromPrice: false },
 
-      // 2. Γυναίκες -> Nour (10:00 - 21:00)
-      { id: 'women-cut', category: '2. Γυναίκες', name: 'Κούρεμα Γυναικείο', price: 10, priceLabel: '10€', duration: 20, staff: 'Nour', fromPrice: false },
-      { id: 'women-style', category: '2. Γυναίκες', name: 'Χτένισμα / Φορμάρισμα', price: 10, priceLabel: '10€', duration: 20, staff: 'Nour', fromPrice: false },
-      { id: 'women-combo', category: '2. Γυναίκες', name: 'Πακέτο Κούρεμα & Χτένισμα', price: 18, priceLabel: '18€', duration: 40, staff: 'Nour', fromPrice: false },
-      { id: 'women-keratin', category: '2. Γυναίκες', name: 'Κερατίνη Μαλλιών', price: 80, priceLabel: 'από 80€', duration: 120, staff: 'Nour', fromPrice: true },
-      { id: 'women-thread-full', category: '2. Γυναίκες', name: 'Αποτρίχωση Προσώπου με Κλωστή (Ολόκληρο Πρόσωπο)', price: 10, priceLabel: '10€', duration: 10, staff: 'Nour', fromPrice: false },
-      { id: 'women-thread-brows', category: '2. Γυναίκες', name: 'Αποτρίχωση Φρυδιών με Κλωστή', price: 5, priceLabel: '5€', duration: 10, staff: 'Nour', fromPrice: false },
-      { id: 'women-thread-lip', category: '2. Γυναίκες', name: 'Αποτρίχωση Άνω Χείλους με Κλωστή', price: 3, priceLabel: '3€', duration: 10, staff: 'Nour', fromPrice: false },
+      // 2. Γυναίκες (κούρεμα & χτένισμα) -> Nour
+      { id: 'women-cut', category: CAT_WOMEN, name: 'Κούρεμα Γυναικείο', price: 10, priceLabel: '10€', duration: 20, staff: 'Nour', fromPrice: false },
+      { id: 'women-style', category: CAT_WOMEN, name: 'Χτένισμα / Φορμάρισμα', price: 10, priceLabel: '10€', duration: 20, staff: 'Nour', fromPrice: false },
+      { id: 'women-combo', category: CAT_WOMEN, name: 'Πακέτο Κούρεμα & Χτένισμα', price: 18, priceLabel: '18€', duration: 40, staff: 'Nour', fromPrice: false },
 
-      // 3. Βαφές & Ανταύγειες -> Nour (10:00 - 21:00)
-      { id: 'color-root', category: '3. Βαφές & Ανταύγειες', name: 'Βαφή Ρίζας', price: 15, priceLabel: 'από 15€', duration: 60, staff: 'Nour', fromPrice: true },
-      { id: 'color-full', category: '3. Βαφές & Ανταύγειες', name: 'Βαφή Ολική', price: 20, priceLabel: 'από 20€', duration: 60, staff: 'Nour', fromPrice: true },
-      { id: 'color-highlights', category: '3. Βαφές & Ανταύγειες', name: 'Ανταύγειες / Balayage', price: 30, priceLabel: 'από 30€', duration: 60, staff: 'Nour', fromPrice: true },
+      // 3. Βαφές & Ανταύγειες -> (εσωτερικά Nour, δεν εμφανίζεται το όνομα)
+      { id: 'color-root', category: CAT_COLOR, name: 'Βαφή Ρίζας', price: 15, priceLabel: 'από 15€', duration: 60, staff: 'Nour', fromPrice: true, hideStaff: true },
+      { id: 'color-full', category: CAT_COLOR, name: 'Βαφή Ολική', price: 20, priceLabel: 'από 20€', duration: 60, staff: 'Nour', fromPrice: true, hideStaff: true },
+      { id: 'color-highlights', category: CAT_COLOR, name: 'Ανταύγειες / Balayage', price: 30, priceLabel: 'από 30€', duration: 60, staff: 'Nour', fromPrice: true, hideStaff: true },
 
-      // 4. Hair Systems -> Ayman (10:00 - 21:00)
-      { id: 'hs-new', category: '4. Hair Systems / Εφαρμογή & Συντήρηση', name: 'Νέα Εφαρμογή Hair System', price: null, priceLabel: 'Κατόπιν εκτίμησης', duration: 90, staff: 'Ayman', fromPrice: false },
-      { id: 'hs-maint', category: '4. Hair Systems / Εφαρμογή & Συντήρηση', name: 'Συντήρηση Hair System', price: null, priceLabel: 'Κατόπιν εκτίμησης', duration: 40, staff: 'Ayman', fromPrice: false }
+      // 4. Hair Systems -> Aiman
+      { id: 'hs-new', category: CAT_HS, name: 'Νέα Εφαρμογή Hair System', price: null, priceLabel: 'Κατόπιν εκτίμησης', duration: 90, staff: 'Aiman', fromPrice: false },
+      { id: 'hs-maint', category: CAT_HS, name: 'Συντήρηση Hair System', price: null, priceLabel: 'Κατόπιν εκτίμησης', duration: 40, staff: 'Aiman', fromPrice: false },
+
+      // 5. Κερατίνη & Αποτρίχωση (τελευταίες) -> Nour
+      { id: 'women-keratin', category: CAT_KERATIN, name: 'Κερατίνη Μαλλιών', price: 80, priceLabel: 'από 80€', duration: 120, staff: 'Nour', fromPrice: true },
+      { id: 'women-thread-full', category: CAT_KERATIN, name: 'Αποτρίχωση Προσώπου με Κλωστή (Ολόκληρο Πρόσωπο)', price: 10, priceLabel: '10€', duration: 10, staff: 'Nour', fromPrice: false },
+      { id: 'women-thread-brows', category: CAT_KERATIN, name: 'Αποτρίχωση Φρυδιών με Κλωστή', price: 5, priceLabel: '5€', duration: 10, staff: 'Nour', fromPrice: false },
+      { id: 'women-thread-lip', category: CAT_KERATIN, name: 'Αποτρίχωση Άνω Χείλους με Κλωστή', price: 3, priceLabel: '3€', duration: 10, staff: 'Nour', fromPrice: false }
     ];
 
     const STAFF_HOURS = {
-      Ayman: { startMin: 10 * 60, endMin: 21 * 60, label: 'Ayman (10:00–21:00)' },
+      Aiman: { startMin: 10 * 60, endMin: 21 * 60, label: 'Aiman (10:00–21:00)' },
       Nour:  { startMin: 10 * 60, endMin: 21 * 60, label: 'Nour (10:00–21:00)' }
     };
 
+    // Βήμα "πλέγματος" ωρών (π.χ. 10:00, 10:15, ...). Επιπλέον των ωρών του πλέγματος,
+    // προσφέρονται πάντα και οι ώρες που ξεκινούν ακριβώς όταν τελειώνει ένα ραντεβού
+    // (ή τελειώνουν ακριβώς όταν ξεκινά το επόμενο), ώστε να μη δημιουργούνται τεχνητά κενά.
     const SLOT_STEP_MINUTES = 15;
+    // Η μικρότερη υπηρεσία του καταλόγου. Κενό μικρότερο από αυτό δεν μπορεί να χρησιμοποιηθεί
+    // από κανέναν πελάτη, άρα θεωρείται "χαμένος χρόνος" και αποφεύγεται.
+    const MIN_SERVICE_MINUTES = Math.min(...SERVICES_CATALOG.map((s) => s.duration));
+
+    const STAFF_PUBLIC_HOURS_LABEL = 'The Hair Lab (10:00–21:00)';
+
+    /**
+     * Υπολογίζει τις διαθέσιμες ώρες έναρξης για μία συνολική διάρκεια.
+     * - bookings: [{start:'HH:MM', end:'HH:MM'}] του ίδιου επαγγελματία
+     * - earliestMin: νωρίτερη επιτρεπτή έναρξη (για τη σημερινή μέρα), ή null
+     * Επιστρέφει ταξινομημένο πίνακα λεπτών (π.χ. 660 = 11:00).
+     */
+    function computeAvailableStarts({ openMin, closeMin, duration, bookings, earliestMin = null, stepMin = SLOT_STEP_MINUTES, minGap = MIN_SERVICE_MINUTES, toMin }) {
+      if (!(duration > 0)) return [];
+
+      // 1) Απασχολημένα διαστήματα, ταξινομημένα και συγχωνευμένα (προστασία από επικαλύψεις στα δεδομένα)
+      const busy = bookings
+        .map((b) => ({ s: toMin(b.start), e: toMin(b.end) }))
+        .filter((b) => b.s >= 0 && b.e > b.s)
+        .sort((a, b) => a.s - b.s);
+      const merged = [];
+      busy.forEach((b) => {
+        const last = merged[merged.length - 1];
+        if (last && b.s <= last.e) last.e = Math.max(last.e, b.e);
+        else merged.push({ s: b.s, e: b.e });
+      });
+
+      // 2) Ελεύθερα διαστήματα μέσα στο ωράριο
+      const free = [];
+      let cursor = openMin;
+      merged.forEach((b) => {
+        if (b.s > cursor) free.push({ s: cursor, e: Math.min(b.s, closeMin) });
+        cursor = Math.max(cursor, b.e);
+      });
+      if (cursor < closeMin) free.push({ s: cursor, e: closeMin });
+
+      // 3) Υποψήφιες ώρες σε κάθε ελεύθερο διάστημα
+      const result = new Set();
+      free.forEach((iv) => {
+        let lo = iv.s;
+        const hi = iv.e;
+        let loIsNow = false;
+        if (earliestMin !== null && earliestMin > lo) {
+          lo = Math.ceil(earliestMin / 5) * 5; // στρογγυλοποίηση στα 5' για να μην εμφανίζονται "περίεργες" ώρες
+          loIsNow = true;
+        }
+        if (hi - lo < duration) return;
+
+        const candidates = new Set();
+        if (!loIsNow) candidates.add(lo);              // αμέσως μετά το προηγούμενο ραντεβού (ή το άνοιγμα)
+        candidates.add(hi - duration);                 // ακριβώς πριν το επόμενο ραντεβού (ή το κλείσιμο)
+        for (let t = Math.ceil(lo / stepMin) * stepMin; t + duration <= hi; t += stepMin) candidates.add(t);
+
+        candidates.forEach((t) => {
+          if (t < lo || t + duration > hi) return;
+          const gapBefore = t - lo;
+          const gapAfter = hi - (t + duration);
+          const beforeOk = loIsNow || gapBefore === 0 || gapBefore >= minGap;
+          const afterOk = gapAfter === 0 || gapAfter >= minGap;
+          if (beforeOk && afterOk) result.add(t);
+        });
+      });
+
+      return [...result].sort((a, b) => a - b);
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) window.lucide.createIcons();
@@ -2822,7 +3128,7 @@
               <input type="checkbox" value="${srv.id}" />
               <div>
                 <div class="service-option-title">${srv.name}</div>
-                <div class="service-option-sub">${srv.duration} λεπτά • ${srv.staff}</div>
+                <div class="service-option-sub">${srv.duration} λεπτά${srv.hideStaff ? '' : ' • ' + srv.staff}</div>
               </div>
             </div>
             <div class="service-option-price">${srv.priceLabel}</div>
@@ -2935,6 +3241,12 @@
         updateBookingState();
       });
 
+      // Τι εμφανίζεται στον πελάτη για τον επαγγελματία (δεν εμφανίζεται όνομα για τις βαφές)
+      const getStaffDisplayLabel = (staffName, items) => {
+        if (items.length > 0 && items.every((i) => i.hideStaff)) return STAFF_PUBLIC_HOURS_LABEL;
+        return STAFF_HOURS[staffName].label;
+      };
+
       const getSelectionSummary = () => {
         const items = SERVICES_CATALOG.filter((s) => selectedServiceIds.has(s.id));
         const staffs = [...new Set(items.map((i) => i.staff))];
@@ -2989,62 +3301,49 @@
           (b) => String(b.staff || '').trim().toLowerCase() === staffName.toLowerCase()
         );
 
-        let availableCount = 0;
+        const starts = computeAvailableStarts({
+          openMin: schedule.startMin,
+          closeMin: schedule.endMin,
+          duration: totalDuration,
+          bookings: staffBookings,
+          // η έναρξη πρέπει να είναι τουλάχιστον 15' μετά την τρέχουσα ώρα (όπως και πριν)
+          earliestMin: dateStr === todayStr ? currentMinutesNow + 16 : null,
+          toMin: timeToMin
+        });
+
         let selectedSlotGotTaken = false;
+        if (selectedStartMin !== null && !starts.includes(selectedStartMin)) {
+          selectedStartMin = null;
+          selectedSlotGotTaken = true;
+        }
 
-        for (let start = schedule.startMin; start + totalDuration <= schedule.endMin; start += SLOT_STEP_MINUTES) {
-          const end = start + totalDuration;
-          const isPastToday = dateStr === todayStr && start <= currentMinutesNow + 15;
-
-          const isOverlapping = staffBookings.some((b) => {
-            const bStart = timeToMin(b.start);
-            const bEnd = timeToMin(b.end);
-            if (bStart < 0 || bEnd <= bStart) return false;
-            return start < bEnd && end > bStart;
-          });
-
-          const disabled = isPastToday || isOverlapping;
-          if (!disabled) availableCount++;
-
-          if (selectedStartMin === start && disabled) {
-            selectedStartMin = null;
-            selectedSlotGotTaken = true;
-          }
-
+        starts.forEach((start) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'slot-btn' + (isOverlapping ? ' booked-slot' : '');
+          btn.className = 'slot-btn';
           btn.textContent = minToTime(start);
-          btn.disabled = disabled;
-
-          if (isOverlapping) {
-            btn.title = 'Μη διαθέσιμη ώρα (ήδη κλεισμένο ραντεβού)';
-            btn.setAttribute('aria-label', `${minToTime(start)} - Μη διαθέσιμη ώρα`);
-          }
-
-          if (selectedStartMin === start && !disabled) {
-            btn.classList.add('selected');
-          }
+          btn.setAttribute('aria-label', `Ώρα έναρξης ${minToTime(start)}`);
+          if (selectedStartMin === start) btn.classList.add('selected');
 
           btn.addEventListener('click', () => {
-            if (disabled) return;
             selectedStartMin = start;
             renderTimeSlots(staffName, totalDuration, dateStr);
             updateSummaryBox();
           });
 
           slotsGrid.appendChild(btn);
-        }
+        });
 
         if (selectedSlotGotTaken) {
           bookingFeedback.className = 'booking-alert warning show';
-          bookingFeedback.textContent = 'Η ώρα που είχατε επιλέξει μόλις δεσμεύτηκε από άλλον πελάτη. Επιλέξτε μια διαθέσιμη ώρα.';
+          bookingFeedback.textContent = 'Η ώρα που είχατε επιλέξει δεν είναι πλέον διαθέσιμη. Επιλέξτε μια διαθέσιμη ώρα.';
           updateSummaryBox();
         }
 
-        if (availableCount === 0) {
+        if (starts.length === 0) {
+          const hideName = getSelectionSummary().items.every((i) => i.hideStaff);
           slotsEmptyMsg.style.display = 'block';
-          slotsEmptyMsg.textContent = `Δεν υπάρχουν διαθέσιμες ώρες διάρκειας ${totalDuration} λεπτών για ${staffName} τη συγκεκριμένη ημέρα.`;
+          slotsEmptyMsg.textContent = `Δεν υπάρχουν διαθέσιμες ώρες διάρκειας ${totalDuration} λεπτών${hideName ? '' : ' για ' + staffName} τη συγκεκριμένη ημέρα.`;
         } else {
           slotsEmptyMsg.style.display = 'none';
         }
@@ -3054,7 +3353,7 @@
         const { items, staffs, totalDuration, priceText } = getSelectionSummary();
         const dateStr = bookingDateInput.value;
 
-        sumStaff.textContent = staffs.length === 1 ? STAFF_HOURS[staffs[0]].label : '—';
+        sumStaff.textContent = staffs.length === 1 ? getStaffDisplayLabel(staffs[0], items) : '—';
         sumServices.textContent = items.length ? items.map((i) => i.name).join(', ') : 'Καμία επιλογή';
         sumDuration.textContent = `${totalDuration} λεπτά`;
         sumPrice.textContent = priceText;
@@ -3078,10 +3377,10 @@
 
         if (staffs.length > 1) {
           mixedStaffAlert.classList.add('show');
-          assignedStaffDisplay.value = 'Διαφορετικοί επαγγελματίες (Ayman & Nour)';
+          assignedStaffDisplay.value = 'Διαφορετικοί επαγγελματίες';
           slotsGrid.innerHTML = '';
           slotsEmptyMsg.style.display = 'block';
-          slotsEmptyMsg.textContent = 'Αφήστε επιλεγμένες μόνο υπηρεσίες ενός επαγγελματία (είτε μόνο Ayman είτε μόνο Nour).';
+          slotsEmptyMsg.textContent = 'Επιλέξτε υπηρεσίες από την ίδια ομάδα: είτε ανδρικές υπηρεσίες / Hair Systems είτε γυναικείες υπηρεσίες / βαφές.';
           submitBookingBtn.disabled = true;
           updateSummaryBox();
           return;
@@ -3092,7 +3391,7 @@
 
         if (staffs.length === 1) {
           const staffName = staffs[0];
-          assignedStaffDisplay.value = STAFF_HOURS[staffName].label;
+          assignedStaffDisplay.value = getStaffDisplayLabel(staffName, items);
           renderTimeSlots(staffName, totalDuration, dateStr);
         } else {
           assignedStaffDisplay.value = 'Επιλέξτε υπηρεσία πρώτα';
@@ -3126,6 +3425,7 @@
         bookingFeedback.className = 'booking-alert';
 
         const { items, staffs, totalDuration, priceText } = getSelectionSummary();
+        const hideStaffName = items.length > 0 && items.every((i) => i.hideStaff);
         const dateStr = bookingDateInput.value;
         const customerName = document.getElementById('custName').value.trim();
         const customerPhone = document.getElementById('custPhone').value.trim();
@@ -3220,7 +3520,7 @@
           bookingFeedback.className = 'booking-alert success show';
           bookingFeedback.innerHTML = `
             <strong>Το ραντεβού σας καταχωρήθηκε επιτυχώς!</strong><br>
-            Επαγγελματίας: <strong>${payload.staff}</strong> • Ημερομηνία: <strong>${formattedDateGr}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>
+            ${hideStaffName ? '' : `Επαγγελματίας: <strong>${payload.staff}</strong> • `}Ημερομηνία: <strong>${formattedDateGr}</strong> • Ώρα: <strong>${payload.start}–${payload.end}</strong>
             <div>
               <span class="booking-code-pill">
                 <span>Κωδικός: <strong id="bookedRefCode">${bookingId}</strong></span>
@@ -3251,6 +3551,74 @@
           submitBookingBtn.querySelector('span').textContent = 'Επιβεβαίωση Ραντεβού';
         }
       });
+
+
+      // ======================================================================
+      // GOOGLE REVIEWS (στατικές, κινούνται αυτόματα προς τα αριστερά)
+      // ======================================================================
+      (() => {
+        const ratingBox = document.getElementById('reviewsRating');
+        const scoreEl = document.getElementById('reviewsScore');
+        const starsEl = document.getElementById('reviewsStars');
+        const countEl = document.getElementById('reviewsCount');
+        const allLink = document.getElementById('reviewsAllLink');
+        const carousel = document.getElementById('reviewsCarousel');
+        const track = document.getElementById('reviewsTrack');
+        if (!track) return;
+        allLink.href = GOOGLE_LISTING_URL;
+
+        const setStars = (el, rating) => {
+          const r = Math.max(0, Math.min(5, Number(rating) || 0));
+          el.textContent = '★★★★★';
+          el.style.setProperty('--pct', (r / 5 * 100) + '%');
+          el.setAttribute('aria-label', `${r.toLocaleString('el-GR')} στα 5 αστέρια`);
+        };
+
+        const { rating, count, reviews } = STATIC_GOOGLE_REVIEWS;
+
+        scoreEl.textContent = rating.toLocaleString('el-GR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        setStars(starsEl, rating);
+        countEl.textContent = `${Number(count).toLocaleString('el-GR')} αξιολογήσεις στο Google`;
+        ratingBox.hidden = false;
+
+        const buildCard = (rv, isClone) => {
+          const card = document.createElement('article');
+          card.className = 'review-card';
+          if (isClone) card.setAttribute('aria-hidden', 'true');
+          else card.setAttribute('role', 'listitem');
+
+          const head = document.createElement('div');
+          head.className = 'review-head';
+          const avatar = document.createElement('div');
+          avatar.className = 'review-avatar';
+          avatar.textContent = String(rv.author).trim().charAt(0).toUpperCase();
+          const nameEl = document.createElement('div');
+          nameEl.className = 'review-author';
+          nameEl.textContent = rv.author;
+          head.appendChild(avatar);
+          head.appendChild(nameEl);
+          card.appendChild(head);
+
+          const stars = document.createElement('span');
+          stars.className = 'review-stars';
+          setStars(stars, rv.rating);
+          card.appendChild(stars);
+
+          const p = document.createElement('p');
+          p.className = 'review-text';
+          p.textContent = rv.text;
+          card.appendChild(p);
+          return card;
+        };
+
+        const marquee = document.createElement('div');
+        marquee.className = 'reviews-marquee';
+        reviews.forEach((rv) => marquee.appendChild(buildCard(rv, false)));
+        // Δεύτερο αντίγραφο για συνεχή, άπειρη κίνηση χωρίς διακοπή
+        reviews.forEach((rv) => marquee.appendChild(buildCard(rv, true)));
+        track.appendChild(marquee);
+        carousel.hidden = false;
+      })();
 
       fetchBookedSlots(bookingDateInput.value, false).then(() => updateBookingState());
     });
